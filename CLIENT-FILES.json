@@ -1,8 +1,8 @@
 {
-  "source_commit": "c58d92589b94bad21d9c17632a68258501802b4d",
+  "source_commit": "45dc85102aecbf3b7da5f9c59b586b0f2546b86c",
   "server_parity": {
     "server_snapshot_present": true,
-    "shared_mod_count": 122,
+    "shared_mod_count": 127,
     "shared_mods": {
       "accuratehitboxes": {
         "file": "accuratehitboxes-neoforge-2.4.2-empirecraft.1-1.20.1.jar",
@@ -129,6 +129,11 @@
         "sha256": "3a07c6cdedc027a08c0e8cf50e75e611cccb30bf545698e003b790f97d031570",
         "version": "5.11.4-medieval.2"
       },
+      "curios": {
+        "file": "curios-forge-5.14.1+1.20.1.jar",
+        "sha256": "6d77ae8ad532fdf303390f404b0081b3b4ac4f61e7f1f4b4d4a9077e132dae4f",
+        "version": "${file.jarVersion}"
+      },
       "darkagesarmory": {
         "file": "epic-knights-all-in-one-1_20_1-forge-empirecraft.1.jar",
         "sha256": "05dfa96e886f030eb69bd600c426c1c73ec797bb445b96d42024b2153bfcff66",
@@ -190,8 +195,8 @@
         "version": "1.4.0"
       },
       "empirecraft_earth": {
-        "file": "empirecraft-earth-0.1.2.jar",
-        "sha256": "b8ac737f8f0c4aa883201d670a687545c2dd8bb926634fe363d922b845e1c8a2",
+        "file": "empirecraft-earth-0.1.3.jar",
+        "sha256": "a2bf64c1f4eeda37e38a9b89084275533835f3a0211a13f1c5accb61574afd34",
         "version": "0.1.2"
       },
       "empirecraft_engagement": {
@@ -236,8 +241,13 @@
       },
       "empirecraft_pack_fixes": {
         "file": "empirecraft-pack-fixes-1.0.3.jar",
-        "sha256": "f1bb871b7a51b7d15b6aa8a7636ec4a10c15363a3a8643fcd71d04729d60d3ec",
-        "version": "1.0.3"
+        "sha256": "e2f370c6c418c2f826d1947d217865dcb7d030bf668714a0398825b75acf8646",
+        "version": "1.0.2"
+      },
+      "empirecraft_provenance": {
+        "file": "empirecraft-provenance-1.0.0.jar",
+        "sha256": "855a91de63cd47bf3b545f18c9697a068585c88c80afa9eccedf018828ef2117",
+        "version": "1.0.0"
       },
       "empirecraft_seasonal_leaves": {
         "file": "empirecraft-seasonal-leaves-1.3.4.jar",
@@ -255,18 +265,23 @@
         "version": "1.2.3"
       },
       "empirecraft_tfc": {
-        "file": "empirecraft-tfc-integration-1.0.9.jar",
-        "sha256": "5e6fc804e70e39c0686ede61bbd19475250021acc3c7ebce4db5f6487b0b6f44",
-        "version": "1.0.9"
+        "file": "empirecraft-tfc-integration-1.0.11.jar",
+        "sha256": "58932097f218d404217f2a05aba6cc037368a00230f13ef32659cf5b75b27d53",
+        "version": "1.0.11"
       },
       "empirecraft_titles": {
         "file": "empirecraft-titles-resources-1.0.0.jar",
         "sha256": "01a95c3182872e92d89fb46f2f84253aad1991ea7fab4b9be89c6d65fa1ac904",
         "version": "1.0.0"
       },
+      "empirecraft_town_menus": {
+        "file": "empirecraft-town-menus-1.1.0.jar",
+        "sha256": "9d5c92e8c6c5ae6a0c9b8b923b0ab693b14cc882f470f2389a37fa9e493a9508",
+        "version": "1.1.0"
+      },
       "empirecraft_townymap": {
         "file": "empirecraft-towny-journeymap-1.14.1.jar",
-        "sha256": "71deb99fa5da9981959559fe825d08bbc4fa9bb7214749a2801cc6e983ab38c6",
+        "sha256": "262366eeb3b785109284402fed18056f43105465a80b5ccfd9f0a98d763e290c",
         "version": "1.14.1"
       },
       "empirecraft_wildlife": {
@@ -571,7 +586,7 @@
       },
       "townyrecruits": {
         "file": "TownyRecruits.jar",
-        "sha256": "68dc998d62bfd778e33bde437ba2decc1d035ca7e810c02765afb6984fe846f1",
+        "sha256": "1065525e814a600eb4acfc54034cf8e62f90800e794d03850df98f853ebd3ff8",
         "version": "2.0.4"
       },
       "treechop": {
@@ -604,10 +619,20 @@
         "sha256": "727d31c11905be6af05686c619dd62a1ed4e451c47670cf5e9804c1ac8871386",
         "version": "2.6.20"
       },
+      "vortylib": {
+        "file": "vortylib-forge-1.20.1-1.2.5.2.jar",
+        "sha256": "6573d1917b226eff43d501b671b44bf7dfaa283056305f898777145043630359",
+        "version": "1.2.5.2"
+      },
       "vs_sails": {
         "file": "vs_sails-1.20.1-0.3.2-empirecraft.19.4-forge.jar",
         "sha256": "ce5270fb1261e088dcf4714465b53b0ac4d3e84139098e96631f3ab86a5ea508",
         "version": "0.3.2-empirecraft.19.4"
+      },
+      "weaversparadise": {
+        "file": "weaversparadise-1.6.4.1-empirecraft.1.jar",
+        "sha256": "cbd34e34e1bb9dff700da5ed2a0a5fd7f78360f6332b93952bf00b5edcfb70d5",
+        "version": "1.6.4.1"
       },
       "wonderoussea": {
         "file": "wonderoussea-1.0.4-empirecraft.2-forge-1.20.1.jar",
@@ -806,6 +831,11 @@
       "path": "kubejs/client_scripts/empirecraft_progression.js",
       "size": 2128,
       "sha256": "e3150b52f7cf0e09070b69d3f89eb6309fb9b487d4aed95c97343cea56d584b7"
+    },
+    {
+      "path": "kubejs/client_scripts/empirecraft_weaversparadise.js",
+      "size": 1679,
+      "sha256": "f7b09f185c2003a44815c20fe83fa150886150ab10af1237347e7eccc2ba7cb2"
     },
     {
       "path": "kubejs/data/antiquelegacy/recipes/black_celtic_pants.json",
@@ -2554,8 +2584,8 @@
     },
     {
       "path": "mods/TownyRecruits.jar",
-      "size": 701405,
-      "sha256": "68dc998d62bfd778e33bde437ba2decc1d035ca7e810c02765afb6984fe846f1"
+      "size": 717395,
+      "sha256": "1065525e814a600eb4acfc54034cf8e62f90800e794d03850df98f853ebd3ff8"
     },
     {
       "path": "mods/TreeChop-1.20.1-forge-0.19.0-fixed.jar",
@@ -2683,6 +2713,11 @@
       "sha256": "3a07c6cdedc027a08c0e8cf50e75e611cccb30bf545698e003b790f97d031570"
     },
     {
+      "path": "mods/curios-forge-5.14.1+1.20.1.jar",
+      "size": 398066,
+      "sha256": "6d77ae8ad532fdf303390f404b0081b3b4ac4f61e7f1f4b4d4a9077e132dae4f"
+    },
+    {
       "path": "mods/dawnoftimebuilder-forge-1.20.1-1.5.42.jar",
       "size": 2844717,
       "sha256": "6ca9bee171821df0097b9a2db7e6dd664cc452b67f5ed05562ae3ded91c06a31"
@@ -2733,9 +2768,9 @@
       "sha256": "89b8e6969cf0e233e71163f12e07b88d3741459a69371101ec20c93ffee49145"
     },
     {
-      "path": "mods/empirecraft-earth-0.1.2.jar",
-      "size": 57661,
-      "sha256": "b8ac737f8f0c4aa883201d670a687545c2dd8bb926634fe363d922b845e1c8a2"
+      "path": "mods/empirecraft-earth-0.1.3.jar",
+      "size": 60497,
+      "sha256": "a2bf64c1f4eeda37e38a9b89084275533835f3a0211a13f1c5accb61574afd34"
     },
     {
       "path": "mods/empirecraft-engagement-1.1.2.jar",
@@ -2789,8 +2824,13 @@
     },
     {
       "path": "mods/empirecraft-pack-fixes-1.0.3.jar",
-      "size": 1866428,
-      "sha256": "f1bb871b7a51b7d15b6aa8a7636ec4a10c15363a3a8643fcd71d04729d60d3ec"
+      "size": 1870971,
+      "sha256": "e2f370c6c418c2f826d1947d217865dcb7d030bf668714a0398825b75acf8646"
+    },
+    {
+      "path": "mods/empirecraft-provenance-1.0.0.jar",
+      "size": 8442,
+      "sha256": "855a91de63cd47bf3b545f18c9697a068585c88c80afa9eccedf018828ef2117"
     },
     {
       "path": "mods/empirecraft-seasonal-leaves-1.3.4.jar",
@@ -2808,9 +2848,9 @@
       "sha256": "8846d2efe0ce5e5ab8a03b476885d21ba4d2e8dabd9bba55ffcee492789efb5d"
     },
     {
-      "path": "mods/empirecraft-tfc-integration-1.0.9.jar",
-      "size": 278278,
-      "sha256": "5e6fc804e70e39c0686ede61bbd19475250021acc3c7ebce4db5f6487b0b6f44"
+      "path": "mods/empirecraft-tfc-integration-1.0.11.jar",
+      "size": 317729,
+      "sha256": "58932097f218d404217f2a05aba6cc037368a00230f13ef32659cf5b75b27d53"
     },
     {
       "path": "mods/empirecraft-titles-resources-1.0.0.jar",
@@ -2818,9 +2858,14 @@
       "sha256": "01a95c3182872e92d89fb46f2f84253aad1991ea7fab4b9be89c6d65fa1ac904"
     },
     {
+      "path": "mods/empirecraft-town-menus-1.1.0.jar",
+      "size": 41149,
+      "sha256": "9d5c92e8c6c5ae6a0c9b8b923b0ab693b14cc882f470f2389a37fa9e493a9508"
+    },
+    {
       "path": "mods/empirecraft-towny-journeymap-1.14.1.jar",
-      "size": 360893,
-      "sha256": "71deb99fa5da9981959559fe825d08bbc4fa9bb7214749a2801cc6e983ab38c6"
+      "size": 371866,
+      "sha256": "262366eeb3b785109284402fed18056f43105465a80b5ccfd9f0a98d763e290c"
     },
     {
       "path": "mods/empirecraft-wildlife-1.0.1.jar",
@@ -3128,9 +3173,19 @@
       "sha256": "727d31c11905be6af05686c619dd62a1ed4e451c47670cf5e9804c1ac8871386"
     },
     {
+      "path": "mods/vortylib-forge-1.20.1-1.2.5.2.jar",
+      "size": 748210,
+      "sha256": "6573d1917b226eff43d501b671b44bf7dfaa283056305f898777145043630359"
+    },
+    {
       "path": "mods/vs_sails-1.20.1-0.3.2-empirecraft.19.4-forge.jar",
       "size": 1412147,
       "sha256": "ce5270fb1261e088dcf4714465b53b0ac4d3e84139098e96631f3ab86a5ea508"
+    },
+    {
+      "path": "mods/weaversparadise-1.6.4.1-empirecraft.1.jar",
+      "size": 2243990,
+      "sha256": "cbd34e34e1bb9dff700da5ed2a0a5fd7f78360f6332b93952bf00b5edcfb70d5"
     },
     {
       "path": "mods/wonderoussea-1.0.4-empirecraft.2-forge-1.20.1.jar",
