@@ -7,6 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 os.environ["XDG_DATA_HOME"] = tempfile.mkdtemp(prefix="empirecraft-gui-")
 os.environ["LOCALAPPDATA"] = os.environ["XDG_DATA_HOME"]
 from empirecraft_launcher.app import Launcher
+from empirecraft_launcher.profiles import PROFILES
 app = Launcher()
 app.update()
 for key in ("high", "balanced", "potato"):
@@ -14,7 +15,7 @@ for key in ("high", "balanced", "potato"):
     app.update()
     assert app.selected.get() == key
     assert app.cards[key][1].cget("text") == "● Обрано"
-assert app.distance.get() == 5
+    assert app.distance.get() == PROFILES[key]["distance"]
 assert app.reduced.get()
 assert app.death_effects.get()
 app.death_effects.set(False)
