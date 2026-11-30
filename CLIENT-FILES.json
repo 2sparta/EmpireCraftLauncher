@@ -1,5 +1,5 @@
 {
-  "source_commit": "cc0df2ace7b95cbbe1aadc5ae4e68a51c011a00a",
+  "source_commit": "b4a842cf31fb291031379be68c80399b1cc1af12",
   "server_parity": {
     "server_snapshot_present": true,
     "shared_mod_count": 130,
@@ -689,8 +689,8 @@
     },
     {
       "path": "config/rusticdelight-common.toml",
-      "size": 816,
-      "sha256": "d720418eaa03117afd0e982b9b6e118126049176899e1e79ac165967657a70b4"
+      "size": 814,
+      "sha256": "1ad4ff5b165b47ffeef6c2546057ceebc47a16fe34e0058b9b9dc06aac9124ac"
     },
     {
       "path": "config/sereneseasons/fertility.toml",
@@ -2659,8 +2659,8 @@
     },
     {
       "path": "kubejs/server_scripts/zzzzzzzzzzzzzzzzzzz_empirecraft_food_aliases.js",
-      "size": 4364,
-      "sha256": "2122d1435f99771c3ce927501c816b217ed056c30c2b20ee804e5db87c187583"
+      "size": 4334,
+      "sha256": "e7b825ba4ef98e62f390a29d0e4a1f56b5bc534a53ec9f73d3aab95fba5724ea"
     },
     {
       "path": "kubejs/startup_scripts/empirecraft_food_aliases.js",
