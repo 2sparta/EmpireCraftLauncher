@@ -1,28 +1,38 @@
 {
-  "source_commit": "b1d342b56d4d54433c641119c5475080685f09fd",
-  "public_snapshot": "87cdcc3e72017b4ec06594d40ace8eb5b9c40f15",
+  "source_commit": "b440c3101ead8c114a0bcd02c33f104fa75243dc",
+  "public_snapshot": "c40c90e8b123b5b128ff4e4e228596f1132a4d42",
   "signature_verified": true,
   "all_profiles_match_source": true,
   "profile_files": {
-    "balanced": 516,
-    "high": 517,
-    "potato": 514
+    "balanced": 518,
+    "high": 519,
+    "potato": 516
   },
-  "shared_mod_count": 121,
+  "shared_mod_count": 129,
   "farmersdelight": {
     "file": "FarmersDelight-1.20.1-1.3.4-empirecraft.1.jar",
     "sha256": "cedff2c412c5954b469576be62685f976637a6da468fcfc3dbd32895d061c735",
     "version": "1.20.1-1.3.4"
   },
   "weaversparadise": {
-    "file": "weaversparadise-1.6.4.1-empirecraft.3.jar",
-    "sha256": "9654af9a39e5dd9e82f1aeeb12352ec0cb6cf04e75f9a0ddb2ecb5ad86915686",
-    "version": "1.6.4.1-empirecraft.3"
+    "file": "weaversparadise-1.6.4.1-empirecraft.4.jar",
+    "sha256": "19b9d9ff903f60e89605d565f18094dc590c865ba8e3d18645b8162df3c0c8db",
+    "version": "1.6.4.1-empirecraft.4"
+  },
+  "starcatcher_delight": {
+    "file": "starcatcher_delight-3.2.1-FORGE-1.20.1.jar",
+    "sha256": "fe9d11d5063d514b2dc8a9bdae19326829bdcfcd741704fd0553c0afe94bf8a7",
+    "version": "3.2.1-FORGE-1.20.1"
+  },
+  "floraexpansion": {
+    "file": "floraexpansion-0.5-empirecraft.1-forge-mc1.20.1.jar",
+    "sha256": "b65f68fd57762556a80c71114fb4c9d16ea5a4a0b70b7e366d5a960e2032499c",
+    "version": "0.5-empirecraft.1"
   },
   "unit_tests_passed": 64,
-  "graphical_workflow_run": "https://github.com/2sparta/EmpireCraftLauncher/actions/runs/46438156212",
-  "graphical_workflow_head": "cf2f35f8722254e5e4d0b9d7528c495d14a53842",
-  "graphical_pack_snapshot": "87cdcc3",
+  "graphical_workflow_run": null,
+  "graphical_workflow_head": null,
+  "graphical_pack_snapshot": "c40c90e8b123b5b128ff4e4e228596f1132a4d42",
   "graphical_client_boot_and_menu_flow": false,
   "legacy_launcher_upgrade_audit": "legacy-pack-upgrade.json",
   "live_server_login_tested": false
