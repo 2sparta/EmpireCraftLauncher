@@ -1,5 +1,5 @@
 {
-  "source_commit": "c40c90e8b123b5b128ff4e4e228596f1132a4d42",
+  "source_commit": "83ba88716ae0e67d12deeab1975c4317619140b7",
   "server_parity": {
     "server_snapshot_present": true,
     "shared_mod_count": 129,
@@ -3166,6 +3166,11 @@
       "path": "mods/rusticdelight-forge-1.20.1-1.5.1.jar",
       "size": 562461,
       "sha256": "8cb08b1ec4a0ab333d88f3ed5cf9e0302316e6a343c651616ed5731f48ba0423"
+    },
+    {
+      "path": "mods/selling_bin-1.4.3-FORGE-1.20.1.jar",
+      "size": 2013025,
+      "sha256": "71c026910d3e7a2987840bcd78c83241d884616a2fc43664a92d30ec74d1584c"
     },
     {
       "path": "mods/siegeworks-forge-0.1.0-beta.11-1.20.1-empirecraft.3.jar",

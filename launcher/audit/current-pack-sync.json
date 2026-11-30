@@ -1,12 +1,12 @@
 {
   "source_commit": "b440c3101ead8c114a0bcd02c33f104fa75243dc",
-  "public_snapshot": "c40c90e8b123b5b128ff4e4e228596f1132a4d42",
+  "public_snapshot": "83ba88716ae0e67d12deeab1975c4317619140b7",
   "signature_verified": true,
   "all_profiles_match_source": true,
   "profile_files": {
-    "balanced": 518,
-    "high": 519,
-    "potato": 516
+    "balanced": 519,
+    "high": 520,
+    "potato": 517
   },
   "shared_mod_count": 129,
   "farmersdelight": {
@@ -29,10 +29,16 @@
     "sha256": "b65f68fd57762556a80c71114fb4c9d16ea5a4a0b70b7e366d5a960e2032499c",
     "version": "0.5-empirecraft.1"
   },
+  "client_only_mods": [
+    "empirecraft-launcher-client-0.3.0.jar",
+    "selling_bin-1.4.3-FORGE-1.20.1.jar",
+    "empirecraft-client-debug-1.0.0.jar"
+  ],
+  "selling_bin_note": "Kept in the client pack: starcatcher-3.3.10-FORGE-1.20.1.jar declares mandatory dependency selling_bin; without it the client crashes at mod loading.",
   "unit_tests_passed": 64,
   "graphical_workflow_run": null,
   "graphical_workflow_head": null,
-  "graphical_pack_snapshot": "c40c90e8b123b5b128ff4e4e228596f1132a4d42",
+  "graphical_pack_snapshot": "83ba88716ae0e67d12deeab1975c4317619140b7",
   "graphical_client_boot_and_menu_flow": false,
   "legacy_launcher_upgrade_audit": "legacy-pack-upgrade.json",
   "live_server_login_tested": false
