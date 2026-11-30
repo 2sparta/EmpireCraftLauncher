@@ -1,8 +1,8 @@
 {
-  "source_commit": "45dc85102aecbf3b7da5f9c59b586b0f2546b86c",
+  "source_commit": "c2667ee8729b4b2e197e3b01ef0c5f4e62524f4e",
   "server_parity": {
     "server_snapshot_present": true,
-    "shared_mod_count": 127,
+    "shared_mod_count": 121,
     "shared_mods": {
       "accuratehitboxes": {
         "file": "accuratehitboxes-neoforge-2.4.2-empirecraft.1-1.20.1.jar",
@@ -24,11 +24,6 @@
         "sha256": "096b148de5cb75272735299ed4f5ef98c462dc5b870c2e074013a561c3cc66dd",
         "version": "1.20-2.2.6"
       },
-      "antiquelegacy": {
-        "file": "epic-knights-all-in-one-1_20_1-forge-empirecraft.1.jar",
-        "sha256": "05dfa96e886f030eb69bd600c426c1c73ec797bb445b96d42024b2153bfcff66",
-        "version": "1.13"
-      },
       "anvilrepairing": {
         "file": "AnvilRepairing-Forge-1.20.1-4.0.10.jar",
         "sha256": "27d53b8f5572d74ae28395b21694e47284cb1c3aa286b1ce8c34002aba4be6d9",
@@ -42,7 +37,7 @@
       "astikorcarts": {
         "file": "astikorcarts-1.20.1-1.1.8 (1).jar",
         "sha256": "6a83acd902d354535d0aba43a77aefcb80e3ec9fb27d6d0de035c44a77ec1fe1",
-        "version": "${file.jarVersion}"
+        "version": ""
       },
       "axiomata": {
         "file": "axiomata-forge-0.1.0-beta.10-1.20.1.jar",
@@ -67,7 +62,7 @@
       "callablehorses": {
         "file": "callablehorses-1.20.1-1.3.0.1.jar",
         "sha256": "7f28c7d5255292c08cdf200295fd5c92689a5009a056e7a47c255e97d9de520b",
-        "version": "${file.jarVersion}"
+        "version": ""
       },
       "chineseweapons": {
         "file": "chineseweapons-forge-1.20.1-1.2.1.6-empirecraft.2.jar",
@@ -132,12 +127,7 @@
       "curios": {
         "file": "curios-forge-5.14.1+1.20.1.jar",
         "sha256": "6d77ae8ad532fdf303390f404b0081b3b4ac4f61e7f1f4b4d4a9077e132dae4f",
-        "version": "${file.jarVersion}"
-      },
-      "darkagesarmory": {
-        "file": "epic-knights-all-in-one-1_20_1-forge-empirecraft.1.jar",
-        "sha256": "05dfa96e886f030eb69bd600c426c1c73ec797bb445b96d42024b2153bfcff66",
-        "version": "1.1"
+        "version": ""
       },
       "dawnoftimebuilder": {
         "file": "dawnoftimebuilder-forge-1.20.1-1.5.42.jar",
@@ -275,9 +265,9 @@
         "version": "1.0.0"
       },
       "empirecraft_town_menus": {
-        "file": "empirecraft-town-menus-1.1.0.jar",
-        "sha256": "9d5c92e8c6c5ae6a0c9b8b923b0ab693b14cc882f470f2389a37fa9e493a9508",
-        "version": "1.1.0"
+        "file": "empirecraft-town-menus-1.2.0.jar",
+        "sha256": "47df437ae32b0a5c50e494a5123affdd4cc7f8deb22c3e24909498e2936e7fa0",
+        "version": "1.2.0"
       },
       "empirecraft_townymap": {
         "file": "empirecraft-towny-journeymap-1.14.1.jar",
@@ -293,11 +283,6 @@
         "file": "empirecraft-workshop-1.0.0.jar",
         "sha256": "643e79c1b055f1d9b903a28903d51287a0a9034fd739eb998b0335a44e157229",
         "version": "1.0.0"
-      },
-      "epic_knights__japanese_armory": {
-        "file": "epic-knights-all-in-one-1_20_1-forge-empirecraft.1.jar",
-        "sha256": "05dfa96e886f030eb69bd600c426c1c73ec797bb445b96d42024b2153bfcff66",
-        "version": "1.6.2"
       },
       "etched": {
         "file": "etched-3.0.4.jar",
@@ -322,12 +307,17 @@
       "ferritecore": {
         "file": "ferritecore-6.0.1-forge.jar",
         "sha256": "9c2c9396a49e796d88497758caa4637d2bcbb433c318e2dd9cebcffbaf0f6c54",
-        "version": "${file.jarVersion}"
+        "version": ""
       },
       "fruitsdelight": {
         "file": "fruitsdelight-1.1.3-empirecraft-recipes.1.jar",
         "sha256": "69d4a1bb4b4792400b06375476b8a497af5ecad0dfc81db2012de146c9d133ff",
-        "version": "${file.jarVersion}"
+        "version": ""
+      },
+      "gardentrails": {
+        "file": "gardentrails-forge-1.20.1-0.1.14.jar",
+        "sha256": "6c1502e7a5f752eb07aa1b9bd409512142e95012ff569128625f9b142f5d0849",
+        "version": "0.1.14"
       },
       "geckolib": {
         "file": "geckolib-forge-1.20.1-4.8.4.jar",
@@ -392,7 +382,7 @@
       "jade": {
         "file": "Jade-1.20.1-Forge-11.13.3.jar",
         "sha256": "a632c77975e5aedff6322b0072f8b0db3f5d4bf914df6bdcc87d1aea4d5f55f4",
-        "version": "${file.jarVersion}"
+        "version": ""
       },
       "journeymap": {
         "file": "journeymap-forge-1.20.1-6.0.7.jar",
@@ -428,11 +418,6 @@
         "file": "epic-knights-all-in-one-1_20_1-forge-empirecraft.1.jar",
         "sha256": "05dfa96e886f030eb69bd600c426c1c73ec797bb445b96d42024b2153bfcff66",
         "version": "10.10"
-      },
-      "magistuarmoryaddon": {
-        "file": "epic-knights-all-in-one-1_20_1-forge-empirecraft.1.jar",
-        "sha256": "05dfa96e886f030eb69bd600c426c1c73ec797bb445b96d42024b2153bfcff66",
-        "version": "2.6"
       },
       "mctabletop": {
         "file": "blockandboard-forge-1.20.1-0.6.0.jar",
@@ -487,7 +472,7 @@
       "patchouli": {
         "file": "Patchouli-1.20.1-85-FORGE.jar",
         "sha256": "05f7b5d52f6b8f0fd7f8b4822fa07a192d1394d83a264309c9d221d6d4fd21c5",
-        "version": "${file.jarVersion}"
+        "version": ""
       },
       "playeranimator": {
         "file": "player-animation-lib-forge-1.0.2-rc1+1.20.jar",
@@ -539,11 +524,6 @@
         "sha256": "bfcbcc1ca4935385bab56be8bfad8380e9a968074f814a5acb1d3e573e5a3ab7",
         "version": "0.1.0-beta.11"
       },
-      "slavicarmory": {
-        "file": "epic-knights-all-in-one-1_20_1-forge-empirecraft.1.jar",
-        "sha256": "05dfa96e886f030eb69bd600c426c1c73ec797bb445b96d42024b2153bfcff66",
-        "version": "2.1"
-      },
       "spawn": {
         "file": "spawn-4.0.8-1.20.1-empirecraft.2.jar",
         "sha256": "e3a505348da0c05c0d1d6b2ac2f994cbe905ee82babd0332ec8237ad4648b9a2",
@@ -558,11 +538,6 @@
         "file": "supplementaries-1.20-3.1.44-forge-empirecraft-recipes.1.jar",
         "sha256": "4df036412797de917aa41d2bb09bf51fd6645a378abfa48dbb8d36fda3a6176b",
         "version": "1.20-3.1.44"
-      },
-      "terraform": {
-        "file": "letsdo-API-forge-1.2.15-forge.jar",
-        "sha256": "d08b99df112cfffb46e289635c79d4ac8397223320abd6469b47e202e23fa28c",
-        "version": "7.0.1"
       },
       "tfc": {
         "file": "TerraFirmaCraft-Forge-1.20.1-3.2.30-empirecraft.4.jar",
@@ -614,11 +589,6 @@
         "sha256": "727d31c11905be6af05686c619dd62a1ed4e451c47670cf5e9804c1ac8871386",
         "version": "1.20.1-2.6.22"
       },
-      "voicechat_api": {
-        "file": "voicechat-forge-1.20.1-2.6.22.jar",
-        "sha256": "727d31c11905be6af05686c619dd62a1ed4e451c47670cf5e9804c1ac8871386",
-        "version": "2.6.20"
-      },
       "vortylib": {
         "file": "vortylib-forge-1.20.1-1.2.5.2.jar",
         "sha256": "6573d1917b226eff43d501b671b44bf7dfaa283056305f898777145043630359",
@@ -630,9 +600,9 @@
         "version": "0.3.2-empirecraft.19.4"
       },
       "weaversparadise": {
-        "file": "weaversparadise-1.6.4.1-empirecraft.1.jar",
-        "sha256": "cbd34e34e1bb9dff700da5ed2a0a5fd7f78360f6332b93952bf00b5edcfb70d5",
-        "version": "1.6.4.1"
+        "file": "weaversparadise-1.6.4.1-empirecraft.2.jar",
+        "sha256": "cd7278b6b9b92caa3fe3da274311018150a030f6b17104716f9124c06fb44380",
+        "version": "1.6.4.1-empirecraft.2"
       },
       "wonderoussea": {
         "file": "wonderoussea-1.0.4-empirecraft.2-forge-1.20.1.jar",
@@ -711,6 +681,21 @@
       "path": "kubejs/assets/empirecraft_forging/models/item/lockwork.json",
       "size": 104,
       "sha256": "27e5d69c38522cf5cba2fa0c23ff251e21525333a376928d1994f23d7ed9a3a7"
+    },
+    {
+      "path": "kubejs/assets/empirecraft_gardentrails/lang/en_us.json",
+      "size": 511,
+      "sha256": "08e8babcf5a2b26da9f9166296fac23f427d2507e48b57a592c88ff0555e5f42"
+    },
+    {
+      "path": "kubejs/assets/empirecraft_gardentrails/lang/ru_ru.json",
+      "size": 635,
+      "sha256": "8095a0d4976081743f86550e2daa92c1ba58b371578881b19a7d5fd777b9346b"
+    },
+    {
+      "path": "kubejs/assets/empirecraft_gardentrails/lang/uk_ua.json",
+      "size": 649,
+      "sha256": "4eb05aa1e7f3c7260abb8c0115acd6e488867513fb7a1cc856bdb91d13febd11"
     },
     {
       "path": "kubejs/assets/empirecraft_guidebook/patchouli_books/handbook/en_us/entries/drinks/tea_kitchen.json",
@@ -803,6 +788,11 @@
       "sha256": "618c51dce110c4d6db47c98cc4c381d101d440c1ad2abdf2dc2d8a85da49ab1c"
     },
     {
+      "path": "kubejs/client_scripts/empirecraft_gardentrails.js",
+      "size": 629,
+      "sha256": "0c37ab51fe91d98b8fc077a88ee56bc853409b058794c769b0dfca3ef1f36fef"
+    },
+    {
       "path": "kubejs/client_scripts/empirecraft_immersive_legacy.js",
       "size": 408,
       "sha256": "9824000a511a05a4e4c2f0db7e956b13aa8bdbee548a4224037cb36042fa896a"
@@ -834,8 +824,8 @@
     },
     {
       "path": "kubejs/client_scripts/empirecraft_weaversparadise.js",
-      "size": 1679,
-      "sha256": "f7b09f185c2003a44815c20fe83fa150886150ab10af1237347e7eccc2ba7cb2"
+      "size": 1730,
+      "sha256": "3c2475a0e9df47a45b94fc13b4a007f13e1e273c0e8b23c56f8ce0475c31b499"
     },
     {
       "path": "kubejs/data/antiquelegacy/recipes/black_celtic_pants.json",
@@ -2508,6 +2498,11 @@
       "sha256": "1b72c9b622ca1458453e64e5b6a3f8e7ce55b334e04a21dcc9a5b1e218f2497a"
     },
     {
+      "path": "kubejs/server_scripts/zzzzzzzzzzzzzzzzzz_gardentrails.js",
+      "size": 4590,
+      "sha256": "feded5a428f1a24f1b4239766c66c314be8793772dd0d7a28b90dc07b5dc5ee9"
+    },
+    {
       "path": "kubejs/startup_scripts/empirecraft_progression_tabs.js",
       "size": 2544,
       "sha256": "bff94faebc59a692a42cfea26be88e9eb077c773d53ca86a9236dee938352be0"
@@ -2858,9 +2853,9 @@
       "sha256": "01a95c3182872e92d89fb46f2f84253aad1991ea7fab4b9be89c6d65fa1ac904"
     },
     {
-      "path": "mods/empirecraft-town-menus-1.1.0.jar",
-      "size": 41149,
-      "sha256": "9d5c92e8c6c5ae6a0c9b8b923b0ab693b14cc882f470f2389a37fa9e493a9508"
+      "path": "mods/empirecraft-town-menus-1.2.0.jar",
+      "size": 52096,
+      "sha256": "47df437ae32b0a5c50e494a5123affdd4cc7f8deb22c3e24909498e2936e7fa0"
     },
     {
       "path": "mods/empirecraft-towny-journeymap-1.14.1.jar",
@@ -2921,6 +2916,11 @@
       "path": "mods/fruitsdelight-1.1.3-empirecraft-recipes.1.jar",
       "size": 1768316,
       "sha256": "69d4a1bb4b4792400b06375476b8a497af5ecad0dfc81db2012de146c9d133ff"
+    },
+    {
+      "path": "mods/gardentrails-forge-1.20.1-0.1.14.jar",
+      "size": 855451,
+      "sha256": "6c1502e7a5f752eb07aa1b9bd409512142e95012ff569128625f9b142f5d0849"
     },
     {
       "path": "mods/geckolib-forge-1.20.1-4.8.4.jar",
@@ -3183,9 +3183,9 @@
       "sha256": "ce5270fb1261e088dcf4714465b53b0ac4d3e84139098e96631f3ab86a5ea508"
     },
     {
-      "path": "mods/weaversparadise-1.6.4.1-empirecraft.1.jar",
-      "size": 2243990,
-      "sha256": "cbd34e34e1bb9dff700da5ed2a0a5fd7f78360f6332b93952bf00b5edcfb70d5"
+      "path": "mods/weaversparadise-1.6.4.1-empirecraft.2.jar",
+      "size": 9456317,
+      "sha256": "cd7278b6b9b92caa3fe3da274311018150a030f6b17104716f9124c06fb44380"
     },
     {
       "path": "mods/wonderoussea-1.0.4-empirecraft.2-forge-1.20.1.jar",
