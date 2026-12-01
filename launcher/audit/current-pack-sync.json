@@ -1,6 +1,6 @@
 {
-  "source_commit": "b440c3101ead8c114a0bcd02c33f104fa75243dc",
-  "public_snapshot": "2c491cc5fe921cc5782d196153a317e395f88f59",
+  "source_commit": "3c70e59761504dd9f55b9b068ce9beeb328e9b45",
+  "public_snapshot": "9dbf892bb9bf92bcef25ace80c86bf0d9be40a11",
   "signature_verified": true,
   "all_profiles_match_source": true,
   "profile_files": {
@@ -41,5 +41,10 @@
   "graphical_pack_snapshot": "c99aa9f97795c1b5c072906602dde81b4c02150e",
   "graphical_client_boot_and_menu_flow": false,
   "legacy_launcher_upgrade_audit": "legacy-pack-upgrade.json",
-  "live_server_login_tested": false
+  "live_server_login_tested": false,
+  "empirecraft_armor": {
+    "file": "empirecraft-layered-armor-1.0.8.jar",
+    "sha256": "c39536044158ba352313bb72b17fa01c3438e4ba2bb9ca264ae818da9ac025e6",
+    "version": "1.0.8"
+  }
 }
