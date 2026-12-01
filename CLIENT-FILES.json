@@ -1,5 +1,5 @@
 {
-  "source_commit": "b4a842cf31fb291031379be68c80399b1cc1af12",
+  "source_commit": "2e8a58a33f9412a3417cfb4db59b724dbccfb19d",
   "server_parity": {
     "server_snapshot_present": true,
     "shared_mod_count": 130,
@@ -175,9 +175,9 @@
         "version": "2.2.7"
       },
       "empirecraft_armor": {
-        "file": "empirecraft-layered-armor-1.0.5.jar",
-        "sha256": "ac3b53a8ea062ce618a53efb80b06a0e2bdaa6e11dac7ea9672cd7ee12d0cf57",
-        "version": "1.0.5"
+        "file": "empirecraft-layered-armor-1.0.6.jar",
+        "sha256": "f6a88a8068ac456a2bd706a1dc33e75b2b62156fba30296bcaf0e1aa4dc34e4c",
+        "version": "1.0.6"
       },
       "empirecraft_armory": {
         "file": "empirecraft-armory-1.3.0.jar",
@@ -2968,9 +2968,9 @@
       "sha256": "2f604e4060f65c5243e171a4a52794f2d994082ded0ba8a37be25e144a8cc38b"
     },
     {
-      "path": "mods/empirecraft-layered-armor-1.0.5.jar",
-      "size": 51311,
-      "sha256": "ac3b53a8ea062ce618a53efb80b06a0e2bdaa6e11dac7ea9672cd7ee12d0cf57"
+      "path": "mods/empirecraft-layered-armor-1.0.6.jar",
+      "size": 51169,
+      "sha256": "f6a88a8068ac456a2bd706a1dc33e75b2b62156fba30296bcaf0e1aa4dc34e4c"
     },
     {
       "path": "mods/empirecraft-menu-art-1.1.0.jar",
