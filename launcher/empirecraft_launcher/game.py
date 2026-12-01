@@ -16,6 +16,9 @@ from . import __version__
 from .security import checked_url, download, SecurityError, atomic_write
 from .profiles import recommended_ram
 
+RETRIES = 3
+BACKOFF = 20
+
 SERVER = "p2.foxter.top:25628"
 VERSION = "1.20.1-forge-47.4.23"
 
@@ -63,6 +66,19 @@ def install_runtime(root: Path, manifest: dict, status=lambda s: None, *, repair
     mc = root / "runtime"
     mc.mkdir(parents=True, exist_ok=True)
     callback = {"setStatus": lambda s: status("Minecraft / Java · " + str(s))}
+    last: Exception | None = None
+    for attempt in range(1, RETRIES + 1):
+        try:
+            return _install_runtime(root, manifest, status, repair=repair, mll=mll, mc=mc, callback=callback)
+        except Exception as error:
+            last = error
+            if attempt == RETRIES:
+                raise
+            status(f"Помилка мережі ({type(error).__name__}), повтор {attempt + 1}/{RETRIES}…")
+            time.sleep(BACKOFF * attempt)
+
+
+def _install_runtime(root: Path, manifest: dict, status, *, repair: bool, mll, mc: Path, callback: dict) -> str:
     with official_network():
         # Mojang's runtime manifest includes hashes for every Java runtime file.
         java = mll.runtime.get_executable_path("java-runtime-gamma", mc)

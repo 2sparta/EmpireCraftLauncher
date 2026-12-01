@@ -21,6 +21,11 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r launcher/requirements.txt pytest==9.0.2 pillow==13.0.0
       - run: sudo apt-get update -qq && sudo apt-get install -y xdotool
+      - name: Cache Forge runtime libraries
+        uses: actions/cache@1bd1e32a3bdc45362d1e726936510720a7c30a57
+        with:
+          path: launcher/smoke-runtime-cache
+          key: forge-runtime-1.20.1-47.4.23-${{ runner.os }}
       - run: python -m pytest launcher/tests -q
       - name: Boot real client and exercise in-game screens
         env:
@@ -28,7 +33,7 @@ jobs:
           ALSOFT_DRIVERS: 'null'
         run: |
           result=0
-          xvfb-run -a -s '-screen 0 1600x1000x24' python launcher/tools/runtime_smoke.py --boot-pack --menu-capture launcher/menu-captures > launcher/menu-runtime.log 2>&1 || result=$?
+          xvfb-run -a -s '-screen 0 1600x1000x24' python launcher/tools/runtime_smoke.py --boot-pack --official-cache launcher/smoke-runtime-cache --menu-capture launcher/menu-captures > launcher/menu-runtime.log 2>&1 || result=$?
           tail -120 launcher/menu-runtime.log
           exit "$result"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
