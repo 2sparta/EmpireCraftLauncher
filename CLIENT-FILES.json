@@ -1,5 +1,5 @@
 {
-  "source_commit": "c99aa9f97795c1b5c072906602dde81b4c02150e",
+  "source_commit": "b6abca692a42b4b94ce012c7b561f0547b28e1f7",
   "server_parity": {
     "server_snapshot_present": true,
     "shared_mod_count": 130,
@@ -175,9 +175,9 @@
         "version": "2.2.7"
       },
       "empirecraft_armor": {
-        "file": "empirecraft-layered-armor-1.0.6.jar",
-        "sha256": "f6a88a8068ac456a2bd706a1dc33e75b2b62156fba30296bcaf0e1aa4dc34e4c",
-        "version": "1.0.6"
+        "file": "empirecraft-layered-armor-1.0.7.jar",
+        "sha256": "e36371a44e13ca197a688652dfcd9509c84bb015beec71e1a37790fb48b49d17",
+        "version": "1.0.7"
       },
       "empirecraft_armory": {
         "file": "empirecraft-armory-1.3.0.jar",
@@ -657,6 +657,11 @@
     }
   },
   "files": [
+    {
+      "path": "config/curios-client.toml",
+      "size": 71,
+      "sha256": "5ba3f32acf4cb558e970ee5b0e6cd04c690c4721e472f4e972d243844c88029f"
+    },
     {
       "path": "config/empirecraft-ship-physics.json",
       "size": 12354,
@@ -2968,9 +2973,9 @@
       "sha256": "2f604e4060f65c5243e171a4a52794f2d994082ded0ba8a37be25e144a8cc38b"
     },
     {
-      "path": "mods/empirecraft-layered-armor-1.0.6.jar",
-      "size": 51169,
-      "sha256": "f6a88a8068ac456a2bd706a1dc33e75b2b62156fba30296bcaf0e1aa4dc34e4c"
+      "path": "mods/empirecraft-layered-armor-1.0.7.jar",
+      "size": 55402,
+      "sha256": "e36371a44e13ca197a688652dfcd9509c84bb015beec71e1a37790fb48b49d17"
     },
     {
       "path": "mods/empirecraft-menu-art-1.1.0.jar",

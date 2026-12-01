@@ -1,12 +1,12 @@
 {
   "source_commit": "b440c3101ead8c114a0bcd02c33f104fa75243dc",
-  "public_snapshot": "c99aa9f97795c1b5c072906602dde81b4c02150e",
+  "public_snapshot": "b6abca692a42b4b94ce012c7b561f0547b28e1f7",
   "signature_verified": true,
   "all_profiles_match_source": true,
   "profile_files": {
-    "balanced": 542,
-    "high": 543,
-    "potato": 540
+    "balanced": 543,
+    "high": 544,
+    "potato": 541
   },
   "shared_mod_count": 130,
   "farmersdelight": {
