@@ -1,5 +1,5 @@
 {
-  "source_commit": "b6abca692a42b4b94ce012c7b561f0547b28e1f7",
+  "source_commit": "2c491cc5fe921cc5782d196153a317e395f88f59",
   "server_parity": {
     "server_snapshot_present": true,
     "shared_mod_count": 130,
@@ -180,9 +180,9 @@
         "version": "1.0.7"
       },
       "empirecraft_armory": {
-        "file": "empirecraft-armory-1.3.0.jar",
-        "sha256": "3e274ccb4ee4635deac6686c1ebe45045a7fdd8d6d73a192153bd9791f05e4f4",
-        "version": "1.3.0"
+        "file": "empirecraft-armory-1.3.1.jar",
+        "sha256": "76701c48b6c713bc3df99e67eac25a905dfc5d5a1a92c8fb77e0f42a7c9042ae",
+        "version": "1.3.1"
       },
       "empirecraft_calendar": {
         "file": "empirecraft-calendar-1.2.4.jar",
@@ -2913,9 +2913,9 @@
       "sha256": "eed3d1325f2acc2fd4e69bb495e5ccb91d962126ac5330f0582ebc2a3daf47fb"
     },
     {
-      "path": "mods/empirecraft-armory-1.3.0.jar",
-      "size": 367838,
-      "sha256": "3e274ccb4ee4635deac6686c1ebe45045a7fdd8d6d73a192153bd9791f05e4f4"
+      "path": "mods/empirecraft-armory-1.3.1.jar",
+      "size": 386234,
+      "sha256": "76701c48b6c713bc3df99e67eac25a905dfc5d5a1a92c8fb77e0f42a7c9042ae"
     },
     {
       "path": "mods/empirecraft-calendar-1.2.4.jar",
