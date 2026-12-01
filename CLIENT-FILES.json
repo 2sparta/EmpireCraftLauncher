@@ -1,5 +1,5 @@
 {
-  "source_commit": "2e8a58a33f9412a3417cfb4db59b724dbccfb19d",
+  "source_commit": "c99aa9f97795c1b5c072906602dde81b4c02150e",
   "server_parity": {
     "server_snapshot_present": true,
     "shared_mod_count": 130,
@@ -241,7 +241,7 @@
       },
       "empirecraft_pack_fixes": {
         "file": "empirecraft-pack-fixes-1.0.3.jar",
-        "sha256": "e2f370c6c418c2f826d1947d217865dcb7d030bf668714a0398825b75acf8646",
+        "sha256": "bc5547d71bbca6d65371396e40dc9a02d92abd6ca688e21f97edc19f958096ba",
         "version": "1.0.2"
       },
       "empirecraft_provenance": {
@@ -2984,8 +2984,8 @@
     },
     {
       "path": "mods/empirecraft-pack-fixes-1.0.3.jar",
-      "size": 1870971,
-      "sha256": "e2f370c6c418c2f826d1947d217865dcb7d030bf668714a0398825b75acf8646"
+      "size": 1872795,
+      "sha256": "bc5547d71bbca6d65371396e40dc9a02d92abd6ca688e21f97edc19f958096ba"
     },
     {
       "path": "mods/empirecraft-provenance-1.0.0.jar",
