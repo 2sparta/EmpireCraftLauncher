@@ -420,9 +420,9 @@
         "version": "2001.6.5-build.26"
       },
       "legendarysurvivaloverhaul": {
-        "file": "legendarysurvivaloverhaul-1.20.1-2.4.7-empirecraft.2.jar",
-        "sha256": "a1947087f084df26e7bc0573654f1417d0666d4793517ea0c24b16ccc099c42a",
-        "version": "1.20.1-2.4.7-empirecraft.2"
+        "file": "legendarysurvivaloverhaul-1.20.1-2.4.7-empirecraft.3.jar",
+        "sha256": "7d748b98ca85740469e0fe39e079d3caa3ab7857a7ed082b913c1b8d5c04a58c",
+        "version": "1.20.1-2.4.7-empirecraft.3"
       },
       "libtooltips": {
         "file": "libtooltips-2.3.2-FORGE-1.20.1.jar",
@@ -3183,9 +3183,9 @@
       "sha256": "1769312192fbf9d72f45054ba61130523bfb471b5f480a4bff8c210ec09400bb"
     },
     {
-      "path": "mods/legendarysurvivaloverhaul-1.20.1-2.4.7-empirecraft.2.jar",
-      "size": 3422329,
-      "sha256": "a1947087f084df26e7bc0573654f1417d0666d4793517ea0c24b16ccc099c42a"
+      "path": "mods/legendarysurvivaloverhaul-1.20.1-2.4.7-empirecraft.3.jar",
+      "size": 3419625,
+      "sha256": "7d748b98ca85740469e0fe39e079d3caa3ab7857a7ed082b913c1b8d5c04a58c"
     },
     {
       "path": "mods/letsdo-API-forge-1.2.15-forge.jar",
