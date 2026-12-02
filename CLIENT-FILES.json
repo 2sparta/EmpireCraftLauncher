@@ -181,7 +181,7 @@
       },
       "empirecraft_armor": {
         "file": "empirecraft-layered-armor-1.1.0.jar",
-        "sha256": "a965dedd49f1a1186ee3b5c632578661274094edce0072d03cb561c60bc00e37",
+        "sha256": "03eca814c47a33711624b6f6b2ef31f7ab287a6939aab40fb0b16fe20121d4f6",
         "version": "1.1.0"
       },
       "empirecraft_armory": {
@@ -2979,8 +2979,8 @@
     },
     {
       "path": "mods/empirecraft-layered-armor-1.1.0.jar",
-      "size": 52919,
-      "sha256": "a965dedd49f1a1186ee3b5c632578661274094edce0072d03cb561c60bc00e37"
+      "size": 54108,
+      "sha256": "03eca814c47a33711624b6f6b2ef31f7ab287a6939aab40fb0b16fe20121d4f6"
     },
     {
       "path": "mods/empirecraft-menu-art-1.1.0.jar",
