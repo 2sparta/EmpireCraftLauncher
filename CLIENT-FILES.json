@@ -645,9 +645,9 @@
         "version": "0.3.2-empirecraft.19.4"
       },
       "weaversparadise": {
-        "file": "weaversparadise-1.6.4.1-empirecraft.4.jar",
-        "sha256": "19b9d9ff903f60e89605d565f18094dc590c865ba8e3d18645b8162df3c0c8db",
-        "version": "1.6.4.1-empirecraft.4"
+        "file": "weaversparadise-1.6.4.1-empirecraft.5.jar",
+        "sha256": "2cf5689ac4ef8e9d2a42b0c89793e0a0afb134d218324f03b78450206f95e083",
+        "version": "1.6.4.1-empirecraft.5"
       },
       "wonderoussea": {
         "file": "wonderoussea-1.0.4-empirecraft.2-forge-1.20.1.jar",
@@ -2979,8 +2979,8 @@
     },
     {
       "path": "mods/empirecraft-layered-armor-1.1.0.jar",
-      "size": 64909,
-      "sha256": "635eecc233bda68f38824cb529c40e0f9751a69690f87b72830f02a06753e746"
+      "size": 68505,
+      "sha256": "03c4c2fda6174df2b975f37a077f7c13e71a7e2ce49273547d4dec089b3b2d2b"
     },
     {
       "path": "mods/empirecraft-menu-art-1.1.0.jar",
@@ -3363,9 +3363,9 @@
       "sha256": "ce5270fb1261e088dcf4714465b53b0ac4d3e84139098e96631f3ab86a5ea508"
     },
     {
-      "path": "mods/weaversparadise-1.6.4.1-empirecraft.4.jar",
-      "size": 9496940,
-      "sha256": "19b9d9ff903f60e89605d565f18094dc590c865ba8e3d18645b8162df3c0c8db"
+      "path": "mods/weaversparadise-1.6.4.1-empirecraft.5.jar",
+      "size": 9496617,
+      "sha256": "2cf5689ac4ef8e9d2a42b0c89793e0a0afb134d218324f03b78450206f95e083"
     },
     {
       "path": "mods/wonderoussea-1.0.4-empirecraft.2-forge-1.20.1.jar",
