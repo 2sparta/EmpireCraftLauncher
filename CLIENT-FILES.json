@@ -1,5 +1,5 @@
 {
-  "source_commit": "5b7edee006c41bb08cfa69b4a21f5687d57ed6cf",
+  "source_commit": "ad495c7a41cc34eb95e907dd7cf145c6ecd4197f",
   "server_parity": {
     "server_snapshot_present": true,
     "shared_mod_count": 130,
@@ -3023,9 +3023,9 @@
       "sha256": "8846d2efe0ce5e5ab8a03b476885d21ba4d2e8dabd9bba55ffcee492789efb5d"
     },
     {
-      "path": "mods/empirecraft-stamina-1.0.0.jar",
-      "size": 480707,
-      "sha256": "187b32ff8d6405452487a7d3c2f884939679e958f5f5c32fab0c0aa2f69b3de9"
+      "path": "mods/empirecraft-stamina-1.1.0.jar",
+      "size": 486250,
+      "sha256": "1c6df373e698fe382908306754368ee0c16acfd938561313f9c3926d9a6b2ddc"
     },
     {
       "path": "mods/empirecraft-tfc-integration-1.0.11.jar",
