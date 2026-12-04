@@ -86,3 +86,14 @@ def test_carry_default_keeps_tfc_v_and_player_customization(tmp_path):
     path.write_text(path.read_text().replace("key.keyboard.right.control", "key.keyboard.n"))
     apply_options(tmp_path, "high", {})
     assert "key_key.knockedback.carry:key.keyboard.n" in path.read_text()
+
+def test_player_graphics_settings_survive_relaunch(tmp_path):
+    apply_options(tmp_path, "balanced", {})
+    path = tmp_path / "options.txt"
+    path.write_text(path.read_text().replace("guiScale:0", "guiScale:2").replace("renderDistance:8", "renderDistance:6").replace("maxFps:90", "maxFps:60"))
+    apply_options(tmp_path, "balanced", {})
+    text = path.read_text()
+    assert "guiScale:2" in text and "renderDistance:6" in text and "maxFps:60" in text
+    apply_options(tmp_path, "potato", {})
+    text = path.read_text()
+    assert "guiScale:0" in text and "renderDistance:3" in text and "maxFps:30" in text
