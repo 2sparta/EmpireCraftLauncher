@@ -47,6 +47,16 @@ def update_lso(path: Path, reduced: bool):
 
 def apply_options(game: Path, profile: str, overrides: dict):
     p = PROFILES[profile]
+    state_path = game / "config/empirecraft-launcher-profile.json"
+    previous = None
+    if state_path.is_file():
+        try:
+            previous = json.loads(state_path.read_text(encoding="utf-8")).get("profile")
+        except (ValueError, OSError):
+            previous = None
+    # The profile presets are applied on first install and when the player switches
+    # profile; between launches their own graphics settings win.
+    same_profile = previous == profile
     distance = max(3, min(20, int(overrides.get("distance", p["distance"]))))
     fps = max(30, min(240, int(overrides.get("fps", p["fps"]))))
     reduced = bool(overrides.get("reduced", p["reduced"]))
@@ -61,11 +71,16 @@ def apply_options(game: Path, profile: str, overrides: dict):
     existing.setdefault("lang", "uk_ua")
     # Keep TFC place-item V free; preserve an explicit existing player binding.
     existing.setdefault("key_key.knockedback.carry", "key.keyboard.right.control")
-    existing.update({k: str(v).lower() for k, v in values.items()})
+    tuned = {k: str(v).lower() for k, v in values.items()}
+    if same_profile:
+        for key, value in tuned.items():
+            existing.setdefault(key, value)
+    else:
+        existing.update(tuned)
     atomic_write(path, ("\n".join(f"{k}:{v}" for k, v in existing.items()) + "\n").encode())
     update_lso(game / "config/legendarysurvivaloverhaul/legendarysurvivaloverhaul-client.toml", reduced)
     iris = game / "config/iris.properties"
-    if profile != "high" or not iris.exists():
+    if not iris.exists() or (not same_profile and profile != "high"):
         atomic_write(iris, b"enableShaders=false\n")
     # Native client guard reads only this strict enum, never an arbitrary server URL.
-    atomic_write(game / "config/empirecraft-launcher-profile.json", json.dumps({"profile": profile, "reducedEffects": reduced, "deathEffects": bool(overrides.get("death_effects", True))}).encode())
+    atomic_write(state_path, json.dumps({"profile": profile, "reducedEffects": reduced, "deathEffects": bool(overrides.get("death_effects", True))}).encode())
