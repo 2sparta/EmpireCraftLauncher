@@ -2,8 +2,18 @@
 from pathlib import Path
 import json
 import re
+import sys
 import psutil
 from .security import atomic_write
+
+
+def default_keys() -> dict:
+    """The tuned key layout shipped with the launcher, so no two mods share a movement key."""
+    root = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent.parent))
+    try:
+        return json.loads((root / "resources/default-keys.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
 
 PROFILES = {
     "potato": dict(title="Potato", description="Дуже слабкий ПК · максимум FPS", distance=3, simulation=3, entities=0.2, particles=0, graphics=0, mipmap=0, blend=0, ao=False, shadows=False, clouds="false", fps=30, reduced=True),
@@ -49,11 +59,13 @@ def apply_options(game: Path, profile: str, overrides: dict):
     p = PROFILES[profile]
     state_path = game / "config/empirecraft-launcher-profile.json"
     previous = None
+    state = {}
     if state_path.is_file():
         try:
-            previous = json.loads(state_path.read_text(encoding="utf-8")).get("profile")
+            state = json.loads(state_path.read_text(encoding="utf-8"))
+            previous = state.get("profile")
         except (ValueError, OSError):
-            previous = None
+            state = {}
     # The profile presets are applied on first install and when the player switches
     # profile; between launches their own graphics settings win.
     same_profile = previous == profile
@@ -71,6 +83,14 @@ def apply_options(game: Path, profile: str, overrides: dict):
     existing.setdefault("lang", "uk_ua")
     # Keep TFC place-item V free; preserve an explicit existing player binding.
     existing.setdefault("key_key.knockedback.carry", "key.keyboard.right.control")
+    keys = default_keys()
+    if not path.exists():
+        # First install: the shipped layout is the player's starting point.
+        for name, value in keys.items():
+            existing["key_" + name] = value
+    else:
+        for name, value in keys.items():
+            existing.setdefault("key_" + name, value)
     tuned = {k: str(v).lower() for k, v in values.items()}
     if same_profile:
         for key, value in tuned.items():

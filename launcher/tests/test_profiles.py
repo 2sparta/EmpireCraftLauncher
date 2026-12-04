@@ -97,3 +97,18 @@ def test_player_graphics_settings_survive_relaunch(tmp_path):
     apply_options(tmp_path, "potato", {})
     text = path.read_text()
     assert "guiScale:0" in text and "renderDistance:3" in text and "maxFps:30" in text
+
+def test_fresh_install_gets_the_tuned_key_layout(tmp_path):
+    apply_options(tmp_path, "balanced", {})
+    text = (tmp_path / "options.txt").read_text()
+    assert "key_key.sprint:key.keyboard.r" in text
+    assert "key_key.empirecraft_stamina.jog:key.keyboard.left.control" in text
+    assert "key_key.sneak:key.keyboard.left.shift" in text
+
+
+def test_player_rebind_beats_the_shipped_layout(tmp_path):
+    (tmp_path / "options.txt").write_text("key_key.sprint:key.keyboard.caps.lock\n")
+    apply_options(tmp_path, "balanced", {})
+    text = (tmp_path / "options.txt").read_text()
+    assert "key_key.sprint:key.keyboard.caps.lock" in text
+    assert "key_key.empirecraft_stamina.jog:key.keyboard.left.control" in text
