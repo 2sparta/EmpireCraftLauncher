@@ -91,6 +91,8 @@ def _install_runtime(root: Path, manifest: dict, status, *, repair: bool, mll, m
         java21(str(java))
         marker = mc / ".neoforge-complete.json"
         if repair or not marker.exists():
+            status("Завантажую Minecraft 1.21.1…")
+            mll.install.install_minecraft_version("1.21.1", mc, callback=callback)
             installer = download(manifest["installer"], root / "cache", official=True)
             if not (mc / "launcher_profiles.json").is_file():
                 atomic_write(mc / "launcher_profiles.json", b'{"profiles":{},"settings":{},"version":3}')
