@@ -31,7 +31,7 @@ with tempfile.TemporaryDirectory(prefix='empirecraft-runtime-') as folder:
     root = Path(folder)
     official_cache = options.official_cache.resolve() if options.official_cache else None
     if official_cache and official_cache.exists():
-        pin = official_cache/'.forge-complete.json'
+        pin = official_cache/'.neoforge-complete.json'
         if not pin.is_file() or json.loads(pin.read_text()).get('installer') != manifest['installer']['sha256']:
             raise ValueError('Official CI runtime cache pin differs from the signed installer')
         shutil.copytree(official_cache, root/'runtime', symlinks=True)
@@ -62,7 +62,7 @@ with tempfile.TemporaryDirectory(prefix='empirecraft-runtime-') as folder:
         apply_options(game, options.profile, {})
         # Unattended fixture: log nonfatal Forge warnings instead of awaiting a click.
         # Forge still displays and fails on actual mod-loading errors.
-        (game/'config/forge-client.toml').write_text('[client]\nshowLoadWarnings = false\n')
+        (game/'config/neoforge-client.toml').write_text('[client]\nshowLoadWarnings = false\n')
         # An unversioned options file goes through vanilla's legacy DataFixer,
         # which enables the first-run accessibility screen again.
         version = manifest['minecraft']
@@ -86,7 +86,7 @@ with tempfile.TemporaryDirectory(prefix='empirecraft-runtime-') as folder:
         shutil.copytree(options.overlay, game, dirs_exist_ok=True)
     command = make_command(root, game, java, 'LauncherSmoke', options.profile, 4096)
     assert '--quickPlayMultiplayer' not in command
-    assert (root/'runtime/.forge-complete.json').exists()
+    assert (root/'runtime/.neoforge-complete.json').exists()
     print('OFFICIAL_JAVA17_FORGE_INSTALL_PASS', flush=True)
     if options.boot_pack:
         # Boot to the local menu. Never connect a test client to the live server.
@@ -106,7 +106,7 @@ with tempfile.TemporaryDirectory(prefix='empirecraft-runtime-') as folder:
                         raise RuntimeError('Client exited: '+str(child.returncode)+'\n'+output.read_text(errors='replace')[-14000:]+'\n'+text[-18000:])
                     if any(marker in text for marker in ['IllegalClassLoadError','Failed to initialize mod containers','Reported exception thrown!']):
                         raise RuntimeError(text[-18000:])
-                    if 'Empirecraft smoke screen: net.minecraftforge.client.gui.LoadingErrorScreen' in text:
+                    if 'Empirecraft smoke screen: net.neoforged.neoforge.client.gui.LoadingErrorScreen' in text:
                         lines = output.read_text(errors='replace').splitlines()
                         diagnostic = set()
                         for index, line in enumerate(lines):

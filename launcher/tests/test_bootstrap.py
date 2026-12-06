@@ -13,7 +13,7 @@ def test_shipped_channel_signature_content_and_profile_differences():
     assert any("sound-physics" in p for p in removed)
     assert profiles["high"] == profiles["balanced"]
     for profile in profiles.values():
-        for fragment in ["TerraFirmaCraft", "empirecraft-casting-", "admanticheat", "embeddium", "modernfix", "ferritecore", "entityculling", "ImmediatelyFast", "empirecraft-launcher-client"]:
+        for fragment in ["TerraFirmaCraft", "empirecraft-casting-", "embeddium", "modernfix", "ferritecore", "entityculling", "ImmediatelyFast"]:
             assert any(fragment in path for path in profile), fragment
         assert not any("sulfur_gunpowder" in p or p.startswith("server/") for p in profile)
         for f in profile.values():

@@ -13,7 +13,7 @@ PUBLIC = KEY.public_key().public_bytes(Encoding.Raw, PublicFormat.Raw)
 FILE = {"path": "mods/empirecraft-launcher-client-test.jar", "url": "https://raw.githubusercontent.com/2sparta/Empirecraft/abc/mod.jar", "size": 3, "sha256": hashlib.sha256(b"jar").hexdigest()}
 def manifest():
     from tools.channel import INSTALLER
-    return {"schema": 1, "minecraft": "1.20.1", "forge": "47.4.23", "server": "p2.foxter.top:25628", "sequence": 100000, "expires": 300000, "profiles": {k: {"files": [copy.deepcopy(FILE)]} for k in ("potato", "balanced", "high")}, "installer": INSTALLER}
+    return {"schema": 1, "minecraft": "1.21.1", "neoforge": "21.1.268", "server": "p2.foxter.top:25628", "sequence": 100000, "expires": 300000, "profiles": {k: {"files": [copy.deepcopy(FILE)]} for k in ("potato", "balanced", "high")}, "installer": INSTALLER}
 def sign(data, key=KEY):
     payload = json.dumps(data).encode()
     return json.dumps({"payload": base64.b64encode(payload).decode(), "signature": base64.b64encode(key.sign(payload)).decode()}).encode()
