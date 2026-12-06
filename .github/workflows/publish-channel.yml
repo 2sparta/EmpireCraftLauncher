@@ -31,7 +31,7 @@ jobs:
           LAUNCHER_SIGNING_KEY: ${{ secrets.LAUNCHER_SIGNING_KEY }}
         run: |
           python launcher/tools/channel.py --url-repository 2sparta/EmpireCraftLauncher --output channel/stable.json
-          python launcher/tools/channel.py --url-repository 2sparta/EmpireCraftLauncher --output launcher/resources/bootstrap.json
+          cp channel/stable.json launcher/resources/bootstrap.json
       - name: Publish signed channel
         run: |
           git config user.name 'Empirecraft release bot'
