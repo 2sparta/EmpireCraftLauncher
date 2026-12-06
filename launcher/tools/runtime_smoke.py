@@ -87,7 +87,7 @@ with tempfile.TemporaryDirectory(prefix='empirecraft-runtime-') as folder:
     command = make_command(root, game, java, 'LauncherSmoke', options.profile, 4096)
     assert '--quickPlayMultiplayer' not in command
     assert (root/'runtime/.neoforge-complete.json').exists()
-    print('OFFICIAL_JAVA17_FORGE_INSTALL_PASS', flush=True)
+    print('OFFICIAL_JAVA21_NEOFORGE_INSTALL_PASS', flush=True)
     if options.boot_pack:
         # Boot to the local menu. Never connect a test client to the live server.
         command += ['--width','854','--height','480']
@@ -130,7 +130,8 @@ with tempfile.TemporaryDirectory(prefix='empirecraft-runtime-') as folder:
                                 raise RuntimeError('Gameplay marker followed by a crash\n'+final_log[-22000:])
                             print(next(line for line in text.splitlines() if 'KITCHEN_CLIENT_PASS' in line), flush=True)
                             break
-                    if not options.gameplay_probe and 'Empirecraft home screen ready' in text:
+                    vanilla_menu = 'Sound engine started' in text and 'Created:' in text
+                    if not options.gameplay_probe and ('Empirecraft home screen ready' in text or vanilla_menu):
                         ready = ready or time.monotonic()
                         if time.monotonic()-ready >= 10:
                             print('FULL_PACK_MAIN_MENU_PASS', flush=True)

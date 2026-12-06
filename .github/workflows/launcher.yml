@@ -67,7 +67,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -r launcher/requirements.txt
-      - name: Install official Java 17, Forge and boot the actual client pack
+      - name: Install official Java 21, NeoForge and boot the actual client pack
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
           ALSOFT_DRIVERS: 'null'
