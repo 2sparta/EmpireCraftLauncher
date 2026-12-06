@@ -11,7 +11,7 @@ def test_shipped_channel_signature_content_and_profile_differences():
     assert len(removed) == 2
     assert any("dynamic-fps" in p for p in removed)
     assert any("sound-physics" in p for p in removed)
-    assert set(profiles["high"]) - set(profiles["balanced"]) == {"mods/oculus-mc1.20.1-1.8.0.jar"}
+    assert profiles["high"] == profiles["balanced"]
     for profile in profiles.values():
         for fragment in ["TerraFirmaCraft", "empirecraft-casting-", "admanticheat", "embeddium", "modernfix", "ferritecore", "entityculling", "ImmediatelyFast", "empirecraft-launcher-client"]:
             assert any(fragment in path for path in profile), fragment

@@ -13,7 +13,6 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--destination", type=Path, required=True)
-    p.add_argument("--oculus", type=Path, required=True)
     p.add_argument("--repository", type=Path, default=REPO)
     a = p.parse_args()
     manifest = verify_manifest((ROOT/"resources/bootstrap.json").read_bytes(), base64.b64decode((ROOT/"resources/trusted-key.txt").read_text()))
@@ -25,8 +24,6 @@ def main():
             if parts[1:3] not in (["2sparta", "Empirecraft"], ["2sparta", "EmpireCraftLauncher"]) or parts[3] != manifest["commit"]:
                 raise SystemExit("Unexpected Git source")
             body = git("show", parts[3] + ":" + parts[4], repo=a.repository)
-        elif item["path"] == "mods/oculus-mc1.20.1-1.8.0.jar":
-            body = a.oculus.read_bytes()
         else:
             raise SystemExit("Unknown offline source")
         if len(body) != item["size"] or hashlib.sha256(body).hexdigest() != sha:

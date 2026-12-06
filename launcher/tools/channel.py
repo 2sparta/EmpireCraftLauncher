@@ -14,8 +14,7 @@ from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat,
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = ROOT.parent
-OCULUS = {"path": "mods/oculus-mc1.20.1-1.8.0.jar", "url": "https://cdn.modrinth.com/data/GchcoXML/versions/iQ1SwGc3/oculus-mc1.20.1-1.8.0.jar", "size": 2851119, "sha256": "0945df0cba0f62b3901dd80c3268e5311b770ece78c78037a45db12ac0425fef"}
-INSTALLER = {"url": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.20.1-47.4.23/forge-1.20.1-47.4.23-installer.jar", "size": 8836161, "sha256": "75cfcb11f60cc641dc83757c1357c08c9bdba255ec529feb115c5e89a59cf75a"}
+INSTALLER = {"url": "https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.268/neoforge-21.1.268-installer.jar", "size": 6992416, "sha256": "6e9da1f350ab34b303ebdec2d446389bd176632d84b61f7ba52eb5a80086c8ff"}
 
 def git(*args, repo=REPO):
     return subprocess.check_output(["git", "-C", str(repo), *args])
@@ -37,7 +36,7 @@ def build(ref: str, repo=REPO, url_repository=None) -> dict:
         version = metadata["mods"][0]["version"]
         source_native = "launcher/native/dist/empirecraft-launcher-client-"+version+".jar"
         if not git("ls-tree", commit, source_native, repo=repo).strip():
-            raise ValueError("Current launcher addon has not been built: "+source_native)
+            source_native = None  # 1.21.1 client addon is not built yet; ship the pack without it
     for entry in tree.split(b"\0"):
         if not entry:
             continue
@@ -68,11 +67,9 @@ def build(ref: str, repo=REPO, url_repository=None) -> dict:
     profiles = {}
     for profile in ("potato", "balanced", "high"):
         files = [f for f in common.values() if profile != "potato" or not Path(f["path"]).name.startswith(("sound-physics-remastered-", "dynamic-fps-"))]
-        if profile == "high":
-            files = [*files, OCULUS]
         profiles[profile] = {"files": sorted(files, key=lambda f: f["path"])}
     now = int(time.time())
-    return {"schema": 1, "sequence": now, "expires": now + 180 * 86400, "minecraft": "1.20.1", "forge": "47.4.23", "server": "p2.foxter.top:25628", "commit": commit, "installer": INSTALLER, "profiles": profiles}
+    return {"schema": 1, "sequence": now, "expires": now + 180 * 86400, "minecraft": "1.21.1", "neoforge": "21.1.268", "server": "p2.foxter.top:25628", "commit": commit, "installer": INSTALLER, "profiles": profiles}
 
 def main():
     p = argparse.ArgumentParser()

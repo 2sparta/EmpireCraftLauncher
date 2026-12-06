@@ -92,7 +92,7 @@ class Launcher(tk.Tk):
         bottom.pack(side="bottom", fill="x", padx=24, pady=25)
         self.label(bottom, "ЄДИНИЙ СЕРВЕР", MUTED, 8, True).pack(anchor="w")
         self.label(bottom, SERVER, TEXT, 10).pack(anchor="w", pady=(7, 18))
-        self.label(bottom, f"Launcher {__version__}\nMinecraft 1.20.1 · Forge", MUTED, 9, justify="left").pack(anchor="w")
+        self.label(bottom, f"Launcher {__version__}\nMinecraft 1.21.1 · NeoForge", MUTED, 9, justify="left").pack(anchor="w")
 
         body = tk.Frame(self, bg=BG)
         body.pack(side="left", fill="both", expand=True, padx=26, pady=20)
