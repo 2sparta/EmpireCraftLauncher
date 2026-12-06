@@ -92,6 +92,8 @@ def _install_runtime(root: Path, manifest: dict, status, *, repair: bool, mll, m
         marker = mc / ".neoforge-complete.json"
         if repair or not marker.exists():
             installer = download(manifest["installer"], root / "cache", official=True)
+            if not (mc / "launcher_profiles.json").is_file():
+                atomic_write(mc / "launcher_profiles.json", b'{"profiles":{},"settings":{},"version":3}')
             status("Встановлюю NeoForge 21.1.268…")
             done = subprocess.run([str(java), "-Djava.awt.headless=true", "-jar", str(installer), "--installClient", str(mc)],
                 capture_output=True, text=True, timeout=900,
