@@ -57,8 +57,13 @@ with tempfile.TemporaryDirectory(prefix='empirecraft-runtime-') as folder:
         game = install_pack(root, manifest, options.profile)
         for old in (game/'mods').glob('empirecraft-launcher-client-*.jar'):
             old.unlink()
-        addon = Path(__file__).resolve().parents[1]/'native/dist/empirecraft-launcher-client-0.3.0.jar'
-        shutil.copy2(addon, game/'mods'/addon.name)
+        # The client addon is optional: it is retired while it has no 1.21.1 build.
+        addons = sorted(Path(__file__).resolve().parents[1].joinpath('native/dist').glob('empirecraft-launcher-client-*.jar'))
+        if addons:
+            addon = addons[-1]
+            shutil.copy2(addon, game/'mods'/addon.name)
+        else:
+            print('LAUNCHER_ADDON_ABSENT', flush=True)
         apply_options(game, options.profile, {})
         # Unattended fixture: log nonfatal Forge warnings instead of awaiting a click.
         # Forge still displays and fails on actual mod-loading errors.
