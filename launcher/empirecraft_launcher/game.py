@@ -20,7 +20,7 @@ RETRIES = 3
 BACKOFF = 20
 
 SERVER = "p2.foxter.top:25628"
-VERSION = "1.20.1-forge-47.4.23"
+VERSION = "neoforge-21.1.268"
 
 def offline_uuid(name: str) -> str:
     value = bytearray(hashlib.md5(("OfflinePlayer:" + name).encode()).digest())
@@ -53,12 +53,12 @@ def official_network():
     finally:
         requests.sessions.Session.request = original
 
-def java17(path: str) -> str:
+def java21(path: str) -> str:
     probe = str(Path(path).with_name("java.exe")) if Path(path).name.lower() == "javaw.exe" else path
     p = subprocess.run([probe, "-version"], capture_output=True, text=True, timeout=15, creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0)
     version = p.stderr + p.stdout
-    if p.returncode or not re.search(r'version "17\.', version) or "64-Bit" not in version:
-        raise RuntimeError("Потрібна 64-бітна Java 17. Скористайся автоматичним встановленням.")
+    if p.returncode or not re.search(r'version "21\.', version) or "64-Bit" not in version:
+        raise RuntimeError("Потрібна 64-бітна Java 21. Скористайся автоматичним встановленням.")
     return path
 
 def install_runtime(root: Path, manifest: dict, status=lambda s: None, *, repair: bool = False) -> str:
@@ -81,31 +81,25 @@ def install_runtime(root: Path, manifest: dict, status=lambda s: None, *, repair
 def _install_runtime(root: Path, manifest: dict, status, *, repair: bool, mll, mc: Path, callback: dict) -> str:
     with official_network():
         # Mojang's runtime manifest includes hashes for every Java runtime file.
-        java = mll.runtime.get_executable_path("java-runtime-gamma", mc)
+        java = mll.runtime.get_executable_path("java-runtime-delta", mc)
         if repair or not java or not Path(java).is_file():
-            status("Встановлюю офіційну Java 17…")
-            mll.runtime.install_jvm_runtime("java-runtime-gamma", mc, callback=callback, max_workers=3)
-            java = mll.runtime.get_executable_path("java-runtime-gamma", mc)
+            status("Встановлюю офіційну Java 21…")
+            mll.runtime.install_jvm_runtime("java-runtime-delta", mc, callback=callback, max_workers=3)
+            java = mll.runtime.get_executable_path("java-runtime-delta", mc)
         if not java:
-            raise RuntimeError("Не вдалося встановити Java 17")
-        java17(str(java))
-        marker = mc / ".forge-complete.json"
+            raise RuntimeError("Не вдалося встановити Java 21")
+        java21(str(java))
+        marker = mc / ".neoforge-complete.json"
         if repair or not marker.exists():
             installer = download(manifest["installer"], root / "cache", official=True)
-            original_download = mll.forge.download_file
-            def pinned_download(url, path, *args, **kwargs):
-                if url == manifest["installer"]["url"]:
-                    Path(path).parent.mkdir(parents=True, exist_ok=True)
-                    shutil.copyfile(installer, path)
-                    return True
-                return original_download(url, path, *args, **kwargs)
-            mll.forge.download_file = pinned_download
-            try:
-                mll.forge.install_forge_version("1.20.1-47.4.23", mc, callback=callback, java=java)
-            finally:
-                mll.forge.download_file = original_download
+            status("Встановлюю NeoForge 21.1.268…")
+            done = subprocess.run([str(java), "-Djava.awt.headless=true", "-jar", str(installer), "--installClient", str(mc)],
+                capture_output=True, text=True, timeout=900,
+                creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0)
+            if done.returncode:
+                raise RuntimeError("Інсталятор NeoForge не завершився: " + (done.stdout or done.stderr or "")[-500:])
             if not (mc / "versions" / VERSION / (VERSION + ".json")).is_file():
-                raise RuntimeError("Інсталятор Forge не завершився")
+                raise RuntimeError("Інсталятор NeoForge не створив версію " + VERSION)
             atomic_write(marker, json.dumps({"installer": manifest["installer"]["sha256"]}).encode())
     windowless = Path(java).with_name("javaw.exe")
     return str(windowless) if os.name == "nt" and windowless.is_file() else str(java)

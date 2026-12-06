@@ -99,7 +99,7 @@ def verify_manifest(raw: bytes, public_key: bytes, *, previous: dict | None = No
     except Exception as exc:
         raise SecurityError("Невірний цифровий підпис оновлення") from exc
     now = int(time.time()) if now is None else now
-    if data.get("schema") != 1 or data.get("server") != "p2.foxter.top:25628" or data.get("minecraft") != "1.20.1" or data.get("forge") != "47.4.23":
+    if data.get("schema") != 1 or data.get("server") != "p2.foxter.top:25628" or data.get("minecraft") != "1.21.1" or data.get("neoforge") != "21.1.268":
         raise SecurityError("Несумісний пакет")
     if type(data.get("sequence")) is not int or type(data.get("expires")) is not int or data["sequence"] > now + 86400 or data["expires"] <= now:
         raise SecurityError("Підписаний канал прострочений або має неправильну дату")
@@ -125,11 +125,9 @@ def verify_manifest(raw: bytes, public_key: bytes, *, previous: dict | None = No
             checked_url(item["url"])
         if total > 8 * 1024**3:
             raise SecurityError("Завеликий пакет")
-        if not any(p.startswith("mods/empirecraft-launcher-client-") for p in seen):
-            raise SecurityError("У пакеті відсутній клієнт Empirecraft")
     installer = data.get("installer", {})
-    if installer.get("url") != "https://maven.minecraftforge.net/net/minecraftforge/forge/1.20.1-47.4.23/forge-1.20.1-47.4.23-installer.jar" or installer.get("sha256") != "75cfcb11f60cc641dc83757c1357c08c9bdba255ec529feb115c5e89a59cf75a" or installer.get("size") != 8836161:
-        raise SecurityError("Невідомий інсталятор Forge")
+    if installer.get("url") != "https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.268/neoforge-21.1.268-installer.jar" or installer.get("sha256") != "6e9da1f350ab34b303ebdec2d446389bd176632d84b61f7ba52eb5a80086c8ff" or installer.get("size") != 6992416:
+        raise SecurityError("Невідомий інсталятор NeoForge")
     data["_digest"] = payload_hash
     return data
 
