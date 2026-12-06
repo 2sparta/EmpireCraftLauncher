@@ -1,15 +1,15 @@
-# Empirecraft Launcher 0.1.2 · beta
+# Empirecraft Launcher 0.2.0 · beta
 
-Власний легкий лаунчер Empirecraft для Minecraft 1.20.1 / Forge 47.4.23.
+Власний легкий лаунчер Empirecraft для Minecraft 1.21.1 / NeoForge 21.1.268.
 Сервер: **p2.foxter.top:25628**.
 
 ## Завантаження
 
-- [Windows x64 — ZIP](https://github.com/2sparta/EmpireCraftLauncher/raw/refs/heads/main/downloads/Empirecraft-Launcher-0.1.2-Windows-x64.zip)
-- [Linux x64 — ZIP](https://github.com/2sparta/EmpireCraftLauncher/raw/refs/heads/main/downloads/Empirecraft-Launcher-0.1.2-Linux-x64.zip) — локальна збірка Debian 13, старіші дистрибутиви не перевірені.
+- [Windows x64 — ZIP](https://github.com/2sparta/EmpireCraftLauncher/raw/refs/heads/main/downloads/Empirecraft-Launcher-0.2.0-Windows-x64.zip)
+- [Linux x64 — ZIP](https://github.com/2sparta/EmpireCraftLauncher/raw/refs/heads/main/downloads/Empirecraft-Launcher-0.2.0-Linux-x64.zip) — локальна збірка Debian 13, старіші дистрибутиви не перевірені.
 - Контрольні суми розміщені поряд із ZIP у [downloads](downloads).
 
-Розпакуй **усю папку**, запусти `Empirecraft.exe`, обери профіль і введи нік. Лаунчер встановить Java 17, Forge та перевірену клієнтську збірку. Пароль серверної авторизації вводиться тільки у грі. GitHub-токен не потрібен. Початкове встановлення потребує інтернету та кількох ГБ вільного диска.
+Розпакуй **усю папку**, запусти `Empirecraft.exe`, обери профіль і введи нік. Лаунчер встановить Java 21, NeoForge 21.1.268 та перевірену клієнтську збірку. Архіви 0.1.x показують «Несумісний пакет» — їх треба замінити на 0.2.0. Пароль серверної авторизації вводиться тільки у грі. GitHub-токен не потрібен. Початкове встановлення потребує інтернету та кількох ГБ вільного диска.
 
 ## Профілі
 
