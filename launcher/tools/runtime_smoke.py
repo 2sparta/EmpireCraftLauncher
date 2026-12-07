@@ -108,7 +108,9 @@ with tempfile.TemporaryDirectory(prefix='empirecraft-runtime-') as folder:
                     path = game/'logs/latest.log'
                     text = path.read_text(errors='replace') if path.exists() else ''
                     if child.poll() is not None:
-                        raise RuntimeError('Client exited: '+str(child.returncode)+'\n'+output.read_text(errors='replace')[-14000:]+'\n'+text[-18000:])
+                        reports = sorted((game/'crash-reports').glob('*.txt'))
+                        crash = '\n=== crash report ===\n'+reports[-1].read_text(errors='replace')[:20000] if reports else ''
+                        raise RuntimeError('Client exited: '+str(child.returncode)+'\n'+output.read_text(errors='replace')[-14000:]+'\n'+text[-18000:]+crash)
                     if any(marker in text for marker in ['IllegalClassLoadError','Failed to initialize mod containers','Reported exception thrown!']):
                         raise RuntimeError(text[-18000:])
                     if 'Empirecraft smoke screen: net.neoforged.neoforge.client.gui.LoadingErrorScreen' in text:
