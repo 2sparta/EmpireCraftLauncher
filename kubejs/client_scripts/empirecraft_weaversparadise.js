@@ -44,6 +44,6 @@ const EC_WP_CUT = [
   'weaversparadise:dye_core'
 ]
 
-JEIEvents.hideItems(event => {
-  EC_WP_CUT.forEach(id => event.hide(id))
+RecipeViewerEvents.removeEntries('item', event => {
+  EC_WP_CUT.forEach(id => event.remove(id))
 })

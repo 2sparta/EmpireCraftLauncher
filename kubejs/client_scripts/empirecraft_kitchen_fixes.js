@@ -1,1 +1,1 @@
-JEIEvents.hideItems(function (event) { event.hide('farmersdelight:fried_egg'); });
+RecipeViewerEvents.removeEntries('item', function (event) { event.remove('farmersdelight:fried_egg'); });

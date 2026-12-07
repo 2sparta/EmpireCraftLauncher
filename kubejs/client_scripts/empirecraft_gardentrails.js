@@ -1,5 +1,5 @@
 // Shows the reel length stored on a Garden Trails cocoon and how many threads it boils down to.
-ItemEvents.tooltip(event => {
+ItemEvents.modifyTooltips(event => {
   event.addAdvanced('gardentrails:silk_cocoons', (item, advanced, text) => {
     let tag = item.getTag()
     if (tag == null || !tag.contains('silk_length')) {
