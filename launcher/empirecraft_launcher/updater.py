@@ -11,7 +11,12 @@ import uuid
 import requests
 from .security import SecurityError, atomic_write, verify_manifest, read_url, download, digest
 
-CHANNEL = "https://raw.githubusercontent.com/2sparta/EmpireCraftLauncher/main/channel/stable.json"
+CHANNEL_MIRRORS = (
+    "https://raw.githubusercontent.com/2sparta/EmpireCraftLauncher/main/channel/stable.json",
+    # Fallback for networks where raw.githubusercontent.com is blocked or throttled.
+    "https://cdn.jsdelivr.net/gh/2sparta/EmpireCraftLauncher@main/channel/stable.json",
+)
+CHANNEL = CHANNEL_MIRRORS[0]
 
 def resources() -> Path:
     return Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent.parent)) / "resources"
@@ -48,13 +53,21 @@ def load_manifest(root: Path, status=lambda s: None) -> dict:
     state_path = root / "trusted-state.json"
     previous = json.loads(state_path.read_text()) if state_path.exists() else None
     cached = root / "channel.json"
-    # Cached signatures are rechecked on every start, including offline starts.
-    try:
-        raw = read_url(CHANNEL)
-    except (requests.RequestException, OSError):
-        status("Канал недоступний. Перевіряю останній підписаний пакет…")
+    raw = None
+    for url in CHANNEL_MIRRORS:
+        try:
+            raw = read_url(url)
+            break
+        except (requests.RequestException, OSError):
+            continue
+    if raw is None:
+        # Cached signatures are rechecked on every start, including offline starts.
+        status("Канал оновлень недоступний. Перевіряю останню підписану збірку…")
         raw = cached.read_bytes() if cached.exists() else (resources() / "bootstrap.json").read_bytes()
-    manifest = verify_manifest(raw, public_key, previous=previous)
+        manifest = verify_manifest(raw, public_key, previous=previous)
+        status(f"Оновлення недоступні — запускаю збережену збірку {str(manifest.get('commit', ''))[:7]}. Якщо вона стара, натисни «Виправити», коли з’явиться мережа.")
+    else:
+        manifest = verify_manifest(raw, public_key, previous=previous)
     atomic_write(cached, raw)
     atomic_write(state_path, json.dumps({"sequence": manifest["sequence"], "digest": manifest["_digest"]}).encode())
     return manifest
@@ -78,6 +91,16 @@ def install_pack(root: Path, manifest: dict, profile: str, status=lambda s: None
         # Do not follow links while preserving user-owned maps/settings.
         if any(p.is_symlink() for p in game.rglob("*")):
             raise SecurityError("У профілі знайдено символьне посилання")
+        # A cached or mirror manifest must never replace a newer installed pack.
+        marker = game / ".pack.json"
+        if marker.is_file():
+            try:
+                installed = json.loads(marker.read_text())
+            except (OSError, ValueError):
+                installed = {}
+            if type(installed.get("sequence")) is int and installed["sequence"] > manifest["sequence"]:
+                status("На диску новіша збірка, ніж у каналі; оновлення пропущено.")
+                return game
         items = manifest["profiles"][profile]["files"]
         expected_mods = {Path(i["path"]).name for i in items if i["path"].startswith("mods/")}
         actual_mods = {p.name for p in (game / "mods").iterdir()} if (game / "mods").is_dir() else set()
