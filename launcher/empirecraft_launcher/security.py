@@ -14,7 +14,7 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 
 MAX_MANIFEST = 6 * 1024 * 1024
 MAX_FILE = 512 * 1024 * 1024
-HOSTS = frozenset({"raw.githubusercontent.com", "cdn.modrinth.com"})
+HOSTS = frozenset({"raw.githubusercontent.com", "cdn.modrinth.com", "cdn.jsdelivr.net"})
 OFFICIAL_HOSTS = HOSTS | frozenset({"launchermeta.mojang.com", "piston-meta.mojang.com", "piston-data.mojang.com", "libraries.minecraft.net", "resources.download.minecraft.net", "maven.minecraftforge.net", "files.minecraftforge.net", "launcher.mojang.com", "maven.neoforged.net"})
 
 class SecurityError(ValueError):
@@ -45,6 +45,8 @@ def checked_url(url: str, official: bool = False) -> str:
     if any(x in unquote(p.path).split("/") for x in ("..", ".")):
         raise SecurityError("Недопустима адреса завантаження")
     if p.hostname == "raw.githubusercontent.com" and not p.path.startswith(("/2sparta/Empirecraft/", "/2sparta/EmpireCraftLauncher/")):
+        raise SecurityError("Дозволені лише репозиторії розповсюдження Empirecraft")
+    if p.hostname == "cdn.jsdelivr.net" and not p.path.startswith("/gh/2sparta/EmpireCraftLauncher/"):
         raise SecurityError("Дозволені лише репозиторії розповсюдження Empirecraft")
     return url
 
