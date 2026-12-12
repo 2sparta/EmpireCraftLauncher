@@ -641,7 +641,7 @@ const EC_TYW_RECIPES = {
         "item": "tfc:metal/javelin_head/steel"
       },
       "S": {
-        "item": "overgeared:steel_plate"
+        "item": "tfc:metal/sheet/steel"
       },
       "P": {
         "tag": "magistuarmory:poles"
@@ -772,10 +772,10 @@ const EC_TYW_RECIPES = {
         "item": "tfc:metal/javelin_head/steel"
       },
       "N": {
-        "item": "overgeared:steel_nugget"
+        "item": "tfc:metal/rod/steel"
       },
       "S": {
-        "item": "overgeared:steel_plate"
+        "item": "tfc:metal/sheet/steel"
       },
       "P": {
         "tag": "magistuarmory:poles"
@@ -811,7 +811,7 @@ const EC_TYW_RECIPES = {
         "item": "tfc:metal/javelin_head/steel"
       },
       "N": {
-        "item": "overgeared:steel_nugget"
+        "item": "tfc:metal/rod/steel"
       },
       "P": {
         "tag": "magistuarmory:poles"
@@ -890,7 +890,7 @@ const EC_TYW_RECIPES = {
         "item": "tfc:metal/hammer_head/steel"
       },
       "S": {
-        "item": "overgeared:steel_plate"
+        "item": "tfc:metal/sheet/steel"
       },
       "P": {
         "tag": "magistuarmory:poles"
@@ -1053,26 +1053,6 @@ const EC_TYW_RECIPES = {
       }
     }
   },
-  "knights_paper_cartridge": {
-    "type": "minecraft:crafting_shapeless",
-    "ingredients": [
-      {
-        "item": "tfc_muskets:bullet"
-      },
-      {
-        "item": "tfc_muskets:gunpowder_pinch"
-      },
-      {
-        "item": "minecraft:paper"
-      },
-      {
-        "item": "minecraft:string"
-      }
-    ],
-    "result": {
-      "id": "thirtyyearswar:paper_cartridge"
-    }
-  },
   "knights_wool_fibers": {
     "type": "minecraft:crafting_shapeless",
     "ingredients": [
@@ -1154,20 +1134,17 @@ const EC_TYW_RECIPES = {
   },
   "spinning/wool_block": {
     "type": "minecraft:crafting_shapeless",
-    "recipe": {
-      "type": "minecraft:crafting_shapeless",
-      "ingredients": [
-        {
-          "item": "tfc:spindle"
-        },
-        {
-          "tag": "minecraft:wool"
-        }
-      ],
-      "result": {
-        "item": "tfc:wool_yarn",
-        "count": 8
+    "ingredients": [
+      {
+        "item": "tfc:spindle"
+      },
+      {
+        "tag": "minecraft:wool"
       }
+    ],
+    "result": {
+      "id": "tfc:wool_yarn",
+      "count": 8
     }
   },
   "cutting/wool_block": {
@@ -1179,11 +1156,11 @@ const EC_TYW_RECIPES = {
     ],
     "results": [
       {
-        "item": "tfc:wool_yarn",
+        "id": "tfc:wool_yarn",
         "count": 8
       }
     ],
-    "processingTime": 100
+    "processing_time": 100
   }
 }
 ServerEvents.recipes(event => {
