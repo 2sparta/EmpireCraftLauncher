@@ -21,6 +21,7 @@ def sign(data, key=KEY):
 def test_signature_tampering_and_other_key_rejected():
     raw = sign(manifest())
     assert s.verify_manifest(raw, PUBLIC, now=100000)["server"] == "p2.foxter.top:25628"
+    assert s.verify_manifest(sign({**manifest(), "server": "localhost:25565"}), PUBLIC, now=100000)["server"] == "localhost:25565"
     with pytest.raises(s.SecurityError):
         s.verify_manifest(sign(manifest(), Ed25519PrivateKey.generate()), PUBLIC, now=100000)
     obj = json.loads(raw)

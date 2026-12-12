@@ -15,6 +15,7 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 MAX_MANIFEST = 6 * 1024 * 1024
 MAX_FILE = 512 * 1024 * 1024
 HOSTS = frozenset({"raw.githubusercontent.com", "cdn.modrinth.com", "cdn.jsdelivr.net"})
+COMPATIBLE_SERVERS = frozenset({"localhost:25565", "p2.foxter.top:25628"})
 OFFICIAL_HOSTS = HOSTS | frozenset({"launchermeta.mojang.com", "piston-meta.mojang.com", "piston-data.mojang.com", "libraries.minecraft.net", "resources.download.minecraft.net", "maven.minecraftforge.net", "files.minecraftforge.net", "launcher.mojang.com", "maven.neoforged.net"})
 
 class SecurityError(ValueError):
@@ -101,7 +102,7 @@ def verify_manifest(raw: bytes, public_key: bytes, *, previous: dict | None = No
     except Exception as exc:
         raise SecurityError("Невірний цифровий підпис оновлення") from exc
     now = int(time.time()) if now is None else now
-    if data.get("schema") != 1 or data.get("server") != "p2.foxter.top:25628" or data.get("minecraft") != "1.21.1" or data.get("neoforge") != "21.1.268":
+    if data.get("schema") != 1 or data.get("server") not in COMPATIBLE_SERVERS or data.get("minecraft") != "1.21.1" or data.get("neoforge") != "21.1.268":
         raise SecurityError("Несумісний пакет")
     if type(data.get("sequence")) is not int or type(data.get("expires")) is not int or data["sequence"] > now + 86400 or data["expires"] <= now:
         raise SecurityError("Підписаний канал прострочений або має неправильну дату")
