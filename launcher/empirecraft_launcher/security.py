@@ -15,7 +15,7 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 MAX_MANIFEST = 6 * 1024 * 1024
 MAX_FILE = 512 * 1024 * 1024
 HOSTS = frozenset({"raw.githubusercontent.com", "cdn.modrinth.com", "cdn.jsdelivr.net"})
-COMPATIBLE_SERVERS = frozenset({"localhost:25565", "p2.foxter.top:25628"})
+COMPATIBLE_SERVERS = frozenset({"localhost:25565", "26.186.169.59:25565", "p2.foxter.top:25628"})
 OFFICIAL_HOSTS = HOSTS | frozenset({"launchermeta.mojang.com", "piston-meta.mojang.com", "piston-data.mojang.com", "libraries.minecraft.net", "resources.download.minecraft.net", "maven.minecraftforge.net", "files.minecraftforge.net", "launcher.mojang.com", "maven.neoforged.net"})
 
 class SecurityError(ValueError):

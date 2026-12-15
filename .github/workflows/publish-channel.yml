@@ -2,7 +2,7 @@ name: Publish signed client channel
 on:
   push:
     branches: [main]
-    paths: ['mods/**', 'config/**', 'defaultconfigs/**', 'kubejs/**', 'launcher/native/dist/**']
+    paths: ['mods/**', 'config/**', 'defaultconfigs/**', 'kubejs/**', 'launcher/native/dist/**', 'launcher/tools/channel.py', 'launcher/empirecraft_launcher/security.py']
   workflow_dispatch:
   schedule:
     - cron: '0 9 1 */3 *'

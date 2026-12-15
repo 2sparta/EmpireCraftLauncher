@@ -15,8 +15,8 @@ import net.minecraftforge.fml.common.Mod;
 
 @Mod("empirecraft_launcher_client")
 public final class LauncherClient {
-    public static final String HOST = "p2.foxter.top";
-    public static final int PORT = 25628;
+    public static final String HOST = "26.186.169.59";
+    public static final int PORT = 25565;
     public static final String SERVER = HOST + ":" + PORT;
     private static Boolean reduced;
     private static boolean connectionRequested;

@@ -2,7 +2,7 @@
 
 Replaces Minecraft's title screen with an original voxel castle hall, a dark navigation panel and a live, rotatable character. This is the menu inside Minecraft after launch; the desktop launcher keeps its existing interface.
 
-* **Enter the realm** connects to `p2.foxter.top:25628`. Settings and Quit retain their vanilla behavior.
+* **Enter the realm** connects to `26.186.169.59:25565` (Radmin VPN). Settings and Quit retain their vanilla behavior.
 * **Change skin** opens Quick Skin's existing skin library/import screen. **Cape** opens its cape library. Return with Escape; the selected appearance refreshes on the home screen.
 * Drag the character to turn it, use the `<` / `>` buttons, or press `R` / right-click the character to reset. Buttons support normal keyboard navigation, focus, narration and tooltips.
 * Ukrainian and English translations follow Minecraft's interface language. Labels shrink to fit small GUI layouts; the portrait remains clipped to the space beside navigation, with independent waist/full-body and armor/skin toggles.

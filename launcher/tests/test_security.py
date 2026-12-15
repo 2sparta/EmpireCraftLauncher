@@ -13,14 +13,14 @@ PUBLIC = KEY.public_key().public_bytes(Encoding.Raw, PublicFormat.Raw)
 FILE = {"path": "mods/empirecraft-launcher-client-test.jar", "url": "https://raw.githubusercontent.com/2sparta/Empirecraft/abc/mod.jar", "size": 3, "sha256": hashlib.sha256(b"jar").hexdigest()}
 def manifest():
     from tools.channel import INSTALLER
-    return {"schema": 1, "minecraft": "1.21.1", "neoforge": "21.1.268", "server": "p2.foxter.top:25628", "sequence": 100000, "expires": 300000, "profiles": {k: {"files": [copy.deepcopy(FILE)]} for k in ("potato", "balanced", "high")}, "installer": INSTALLER}
+    return {"schema": 1, "minecraft": "1.21.1", "neoforge": "21.1.268", "server": "26.186.169.59:25565", "sequence": 100000, "expires": 300000, "profiles": {k: {"files": [copy.deepcopy(FILE)]} for k in ("potato", "balanced", "high")}, "installer": INSTALLER}
 def sign(data, key=KEY):
     payload = json.dumps(data).encode()
     return json.dumps({"payload": base64.b64encode(payload).decode(), "signature": base64.b64encode(key.sign(payload)).decode()}).encode()
 
 def test_signature_tampering_and_other_key_rejected():
     raw = sign(manifest())
-    assert s.verify_manifest(raw, PUBLIC, now=100000)["server"] == "p2.foxter.top:25628"
+    assert s.verify_manifest(raw, PUBLIC, now=100000)["server"] == "26.186.169.59:25565"
     assert s.verify_manifest(sign({**manifest(), "server": "localhost:25565"}), PUBLIC, now=100000)["server"] == "localhost:25565"
     with pytest.raises(s.SecurityError):
         s.verify_manifest(sign(manifest(), Ed25519PrivateKey.generate()), PUBLIC, now=100000)
