@@ -69,7 +69,11 @@ def build(ref: str, repo=REPO, url_repository=None) -> dict:
         files = [f for f in common.values() if profile != "potato" or not Path(f["path"]).name.startswith(("sound-physics-remastered-", "dynamic-fps-"))]
         profiles[profile] = {"files": sorted(files, key=lambda f: f["path"])}
     now = int(time.time())
-    return {"schema": 1, "sequence": now, "expires": now + 180 * 86400, "minecraft": "1.21.1", "neoforge": "21.1.268", "server": "26.186.169.59:25565", "commit": commit, "installer": INSTALLER, "profiles": profiles}
+    # The "server" field is a compatibility marker, not the join address: the client joins through
+    # LauncherClient.HOST/PORT. Launchers already installed ship a guard that only accepts
+    # localhost:25565 and p2.foxter.top:25628, so the marker stays on the tunnel value until a new
+    # launcher build is out; afterwards it can carry 26.186.169.59:25565.
+    return {"schema": 1, "sequence": now, "expires": now + 180 * 86400, "minecraft": "1.21.1", "neoforge": "21.1.268", "server": "p2.foxter.top:25628", "commit": commit, "installer": INSTALLER, "profiles": profiles}
 
 def main():
     p = argparse.ArgumentParser()

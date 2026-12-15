@@ -19,7 +19,7 @@ from .profiles import recommended_ram
 RETRIES = 3
 BACKOFF = 20
 
-SERVER = "localhost:25565"
+SERVER = "26.186.169.59:25565"
 VERSION = "neoforge-21.1.268"
 
 def offline_uuid(name: str) -> str:
