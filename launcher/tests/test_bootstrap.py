@@ -11,7 +11,10 @@ def test_shipped_channel_signature_content_and_profile_differences():
     assert len(removed) == 2
     assert any("dynamic-fps" in p for p in removed)
     assert any("sound-physics" in p for p in removed)
-    assert profiles["high"] == profiles["balanced"]
+    high_only = set(profiles["high"]) - set(profiles["balanced"])
+    assert len(high_only) == 1 and any("iris-neoforge-" in p for p in high_only)
+    assert {p: f for p, f in profiles["high"].items() if p not in high_only} == profiles["balanced"]
+    assert not any("iris-neoforge-" in p for p in profiles["balanced"])
     for profile in profiles.values():
         for fragment in ["TerraFirmaCraft", "empirecraft-casting-", "sodium-neoforge", "modernfix", "ferritecore", "entityculling", "ImmediatelyFast"]:
             assert any(fragment in path for path in profile), fragment

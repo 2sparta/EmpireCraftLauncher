@@ -66,7 +66,9 @@ def build(ref: str, repo=REPO, url_repository=None) -> dict:
         common[target] = item
     profiles = {}
     for profile in ("potato", "balanced", "high"):
-        files = [f for f in common.values() if profile != "potato" or not Path(f["path"]).name.startswith(("sound-physics-remastered-", "dynamic-fps-"))]
+        files = [f for f in common.values()
+                 if (profile != "potato" or not Path(f["path"]).name.startswith(("sound-physics-remastered-", "dynamic-fps-")))
+                 and (profile == "high" or not Path(f["path"]).name.startswith("iris-neoforge-"))]
         profiles[profile] = {"files": sorted(files, key=lambda f: f["path"])}
     now = int(time.time())
     # The "server" field is a compatibility marker, not the join address: the client joins through
