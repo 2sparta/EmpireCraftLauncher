@@ -32,7 +32,7 @@ def safe_path(name: str) -> PurePosixPath:
     if any(p in ("", ".", "..") or p.endswith((".", " ")) or re.fullmatch(r"(?i)(con|prn|aux|nul|com[0-9]|lpt[0-9])(\..*)?", p) for p in parts):
         raise SecurityError("Небезпечний шлях у пакеті")
     path = PurePosixPath(name)
-    if path.is_absolute() or parts[0] not in {"mods", "config", "defaultconfigs", "kubejs", "resourcepacks"}:
+    if path.is_absolute() or parts[0] not in {"mods", "config", "defaultconfigs", "kubejs", "resourcepacks", "tacz"}:
         raise SecurityError("Файл поза дозволеними папками пакета")
     if parts[0] == "mods" and (len(parts) != 2 or not name.endswith(".jar")):
         raise SecurityError("Некоректний файл моду")

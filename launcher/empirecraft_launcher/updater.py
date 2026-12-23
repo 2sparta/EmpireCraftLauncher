@@ -133,7 +133,7 @@ def install_pack(root: Path, manifest: dict, profile: str, status=lambda s: None
         if game.exists():
             for source in game.iterdir():
                 # Only managed folders are replaced; personal data stays local.
-                if source.name in {"mods", "config", "defaultconfigs", "kubejs", "resourcepacks", ".pack.json"}:
+                if source.name in {"mods", "config", "defaultconfigs", "kubejs", "resourcepacks", "tacz", ".pack.json"}:
                     continue
                 target = stage / source.name
                 if source.is_dir():

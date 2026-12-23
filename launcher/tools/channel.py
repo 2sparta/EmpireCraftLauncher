@@ -27,7 +27,7 @@ def build(ref: str, repo=REPO, url_repository=None) -> dict:
             raise ValueError("Specify the approved URL repository explicitly")
     commit = git("rev-parse", ref + "^{commit}", repo=repo).decode().strip()
     common = {}
-    tree = git("ls-tree", "-r", "-z", commit, "mods", "config", "defaultconfigs", "kubejs", "launcher/native/dist", repo=repo)
+    tree = git("ls-tree", "-r", "-z", commit, "mods", "config", "defaultconfigs", "kubejs", "tacz", "launcher/native/dist", repo=repo)
     installed_native = {entry.split(b"\t", 1)[1].decode() for entry in tree.split(b"\0") if entry and entry.split(b"\t", 1)[1].startswith(b"mods/empirecraft-launcher-client-")}
     source_native = None
     metadata_path = "launcher/native/src/main/resources/META-INF/mods.toml"
