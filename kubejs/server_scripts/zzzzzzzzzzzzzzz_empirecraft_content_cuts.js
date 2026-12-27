@@ -107,4 +107,32 @@ const DUPLICATE_SPAWN_ITEMS = [
 ServerEvents.recipes(event => {
   event.remove({ output: /^astikorcartsredux:/ });
   DUPLICATE_SPAWN_ITEMS.forEach(id => event.remove({ output: id }));
+
+  // Remove all TFC armor and shields (player armor, unfinished armor parts, shields, and horse armor).
+  event.remove({ output: /^tfc:metal\/((?:unfinished_)?(?:helmet|chestplate|greaves|boots)|shield|horse_armor)\// });
+
+  // Remove alternative Epic Knights polearm/spear recipes that do not require a javelin head.
+  event.remove({ id: /^magistuarmory:(bronze|copper|gold|iron|silver|steel|tin)_(ahlspiess|chivalrylance|concavehalberd|guisarme|pike)$/ });
+
+  // Route silver & gold Epic Knights polearms directly to the castable silver/gold javelin heads.
+  event.replaceInput(
+    { id: /^empirecraft_casting:assembly\/magistuarmory\/silver_/ },
+    'empirecraft_casting:silver_javelin_head',
+    'empirecraft_survival:metal/javelin_head/silver'
+  );
+  event.replaceInput(
+    { id: /^empirecraft_casting:assembly\/magistuarmory\/gold_/ },
+    'empirecraft_casting:gold_javelin_head',
+    'empirecraft_survival:metal/javelin_head/gold'
+  );
+});
+
+const TFC_ARMOR_METALS = ['copper', 'bronze', 'bismuth_bronze', 'black_bronze', 'wrought_iron', 'steel', 'black_steel', 'blue_steel', 'red_steel'];
+const TFC_ARMOR_TYPES = ['helmet', 'chestplate', 'greaves', 'boots', 'unfinished_helmet', 'unfinished_chestplate', 'unfinished_greaves', 'unfinished_boots', 'shield', 'horse_armor'];
+const TFC_CUT_ARMOR_SHIELDS = [];
+TFC_ARMOR_TYPES.forEach(t => TFC_ARMOR_METALS.forEach(m => TFC_CUT_ARMOR_SHIELDS.push(`tfc:metal/${t}/${m}`)));
+
+ServerEvents.tags('item', event => {
+  event.add('empirecraft:hidden', TFC_CUT_ARMOR_SHIELDS);
+  event.add('c:hidden_from_recipe_viewers', TFC_CUT_ARMOR_SHIELDS);
 });
