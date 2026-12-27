@@ -125,6 +125,22 @@ ServerEvents.recipes(event => {
     'empirecraft_casting:gold_javelin_head',
     'empirecraft_survival:metal/javelin_head/gold'
   );
+
+  // Remove duplicate tin from Antique Legacy & Epic Knights and replace with TFC tin everywhere.
+  const DUPLICATE_TIN_OUT = [
+    'antiquelegacy:tin_ingot',
+    'antiquelegacy:tin_nugget',
+    'antiquelegacy:raw_tin',
+    'antiquelegacy:tin_ore',
+    'antiquelegacy:deepslate_tin_ore',
+    'antiquelegacy:bronze_mixture',
+    'magistuarmory:tin_ingot'
+  ];
+  DUPLICATE_TIN_OUT.forEach(output => event.remove({ output }));
+  event.replaceInput({}, 'antiquelegacy:tin_ingot', 'tfc:metal/ingot/tin');
+  event.replaceInput({}, 'magistuarmory:tin_ingot', 'tfc:metal/ingot/tin');
+  event.replaceInput({}, 'antiquelegacy:tin_nugget', 'tfc:metal/ingot/tin');
+  event.replaceInput({}, 'antiquelegacy:raw_tin', 'tfc:ore/normal_cassiterite');
 });
 
 const TFC_ARMOR_METALS = ['copper', 'bronze', 'bismuth_bronze', 'black_bronze', 'wrought_iron', 'steel', 'black_steel', 'blue_steel', 'red_steel'];
@@ -132,7 +148,25 @@ const TFC_ARMOR_TYPES = ['helmet', 'chestplate', 'greaves', 'boots', 'unfinished
 const TFC_CUT_ARMOR_SHIELDS = [];
 TFC_ARMOR_TYPES.forEach(t => TFC_ARMOR_METALS.forEach(m => TFC_CUT_ARMOR_SHIELDS.push(`tfc:metal/${t}/${m}`)));
 
+const DUPLICATE_TIN_ITEMS = [
+  'antiquelegacy:tin_ingot',
+  'antiquelegacy:tin_nugget',
+  'antiquelegacy:raw_tin',
+  'antiquelegacy:tin_ore',
+  'antiquelegacy:deepslate_tin_ore',
+  'magistuarmory:tin_ingot'
+];
+
 ServerEvents.tags('item', event => {
   event.add('empirecraft:hidden', TFC_CUT_ARMOR_SHIELDS);
   event.add('c:hidden_from_recipe_viewers', TFC_CUT_ARMOR_SHIELDS);
+  event.add('empirecraft:hidden', DUPLICATE_TIN_ITEMS);
+  event.add('c:hidden_from_recipe_viewers', DUPLICATE_TIN_ITEMS);
+
+  // Ensure tin tags resolve exclusively to TFC tin.
+  event.remove('c:ingots/tin', ['antiquelegacy:tin_ingot', 'magistuarmory:tin_ingot']);
+  event.remove('c:nuggets/tin', 'antiquelegacy:tin_nugget');
+  event.remove('c:raw_materials/tin', 'antiquelegacy:raw_tin');
+  event.add('c:ingots/tin', 'tfc:metal/ingot/tin');
+  event.add('c:nuggets/tin', 'tfc:metal/ingot/tin');
 });
