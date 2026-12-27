@@ -157,11 +157,43 @@ const DUPLICATE_TIN_ITEMS = [
   'magistuarmory:tin_ingot'
 ];
 
+// Non-TaCZ hand firearms (Thirty Years War is ARR, Siegeworks is LGPL/custom assets -> cut via data/tags only).
+const NON_TACZ_FIREARMS = [
+  'thirtyyearswar:baroque_matchlock_musket',
+  'thirtyyearswar:baroque_wheellock_pistol',
+  'thirtyyearswar:paper_cartridge',
+  'siegeworks:arquebus',
+  'siegeworks:hand_cannon',
+  'siegeworks:firearm_lock',
+  'siegeworks:firearm_ramrod',
+  'siegeworks:forked_pole',
+  'empirecraft_casting:arquebus_barrel_blank',
+  'empirecraft_casting:arquebus_barrel',
+  'empirecraft_casting:matchlock',
+  'empirecraft_forging:gunsmith_table',
+  'empirecraft_forging:gun_workpiece',
+  'empirecraft_forging:flintlock',
+  'empirecraft_forging:flintlock_blueprint',
+  'empirecraft_forging:wheellock',
+  'empirecraft_forging:wheellock_blueprint',
+  'empirecraft_forging:lockwork',
+  'empirecraft_tfc:barrel_blank',
+  'empirecraft_tfc:gun_barrel',
+  'empirecraft_tfc:gun_lock',
+  'empirecraft_tfc:gun_stock'
+];
+
+ServerEvents.recipes(event => {
+  NON_TACZ_FIREARMS.forEach(output => event.remove({ output }));
+});
+
 ServerEvents.tags('item', event => {
   event.add('empirecraft:hidden', TFC_CUT_ARMOR_SHIELDS);
   event.add('c:hidden_from_recipe_viewers', TFC_CUT_ARMOR_SHIELDS);
   event.add('empirecraft:hidden', DUPLICATE_TIN_ITEMS);
   event.add('c:hidden_from_recipe_viewers', DUPLICATE_TIN_ITEMS);
+  event.add('empirecraft:hidden', NON_TACZ_FIREARMS);
+  event.add('c:hidden_from_recipe_viewers', NON_TACZ_FIREARMS);
 
   // Ensure tin tags resolve exclusively to TFC tin.
   event.remove('c:ingots/tin', ['antiquelegacy:tin_ingot', 'magistuarmory:tin_ingot']);
