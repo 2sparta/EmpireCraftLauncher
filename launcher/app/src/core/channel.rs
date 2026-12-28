@@ -192,7 +192,7 @@ mod tests {
     #[test]
     fn strangers_are_refused() {
         let raw = include_str!("../../../channel/neoforge.json");
-        assert!(Channel::parse(raw.replace("https://cdn.modrinth.com/data/", "https://evil.example/data/").as_bytes()).is_err());
+        assert!(Channel::parse(raw.replace("https://maven.neoforged.net/releases/", "https://evil.example/releases/").as_bytes()).is_err());
         assert!(Channel::parse(raw.replace("raw.githubusercontent.com/2sparta/", "raw.githubusercontent.com/other/").as_bytes()).is_err());
         assert!(Channel::parse(raw.replace("\"schema\": 2", "\"schema\": 3").as_bytes()).is_err());
     }
