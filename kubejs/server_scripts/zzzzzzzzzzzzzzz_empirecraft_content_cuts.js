@@ -108,8 +108,8 @@ ServerEvents.recipes(event => {
   event.remove({ output: /^astikorcartsredux:/ });
   DUPLICATE_SPAWN_ITEMS.forEach(id => event.remove({ output: id }));
 
-  // Remove all TFC armor and shields (player armor, unfinished armor parts, shields, and horse armor).
-  event.remove({ output: /^tfc:metal\/((?:unfinished_)?(?:helmet|chestplate|greaves|boots)|shield|horse_armor)\// });
+  // One policy for armor, wooden/metal shields and finished TFC-style swords.
+  event.remove({ output: TFC_CUT_EQUIPMENT });
 
   // Remove alternative Epic Knights polearm/spear recipes that do not require a javelin head.
   event.remove({ id: /^magistuarmory:(bronze|copper|gold|iron|silver|steel|tin)_(ahlspiess|chivalrylance|concavehalberd|guisarme|pike)$/ });
@@ -143,10 +143,8 @@ ServerEvents.recipes(event => {
   event.replaceInput({}, 'antiquelegacy:raw_tin', 'tfc:ore/normal_cassiterite');
 });
 
-const TFC_ARMOR_METALS = ['copper', 'bronze', 'bismuth_bronze', 'black_bronze', 'wrought_iron', 'steel', 'black_steel', 'blue_steel', 'red_steel'];
-const TFC_ARMOR_TYPES = ['helmet', 'chestplate', 'greaves', 'boots', 'unfinished_helmet', 'unfinished_chestplate', 'unfinished_greaves', 'unfinished_boots', 'shield', 'horse_armor'];
-const TFC_CUT_ARMOR_SHIELDS = [];
-TFC_ARMOR_TYPES.forEach(t => TFC_ARMOR_METALS.forEach(m => TFC_CUT_ARMOR_SHIELDS.push(`tfc:metal/${t}/${m}`)));
+// Native finished equipment and native unfinished armor. Keep blade blanks, sheets and molds.
+const TFC_CUT_EQUIPMENT = /^(?:tfc:(?:metal\/(?:(?:unfinished_)?(?:helmet|chestplate|greaves|boots)|shield|horse_armor|sword)\/|wood\/shield\/)|empirecraft_survival:metal\/sword\/)/;
 
 const DUPLICATE_TIN_ITEMS = [
   'antiquelegacy:tin_ingot',
@@ -201,8 +199,8 @@ ServerEvents.recipes(event => {
 });
 
 ServerEvents.tags('item', event => {
-  event.add('empirecraft:hidden', TFC_CUT_ARMOR_SHIELDS);
-  event.add('c:hidden_from_recipe_viewers', TFC_CUT_ARMOR_SHIELDS);
+  event.add('empirecraft:hidden', TFC_CUT_EQUIPMENT);
+  event.add('c:hidden_from_recipe_viewers', TFC_CUT_EQUIPMENT);
   event.add('empirecraft:hidden', DUPLICATE_TIN_ITEMS);
   event.add('c:hidden_from_recipe_viewers', DUPLICATE_TIN_ITEMS);
   event.add('empirecraft:hidden', NON_TACZ_FIREARMS);
