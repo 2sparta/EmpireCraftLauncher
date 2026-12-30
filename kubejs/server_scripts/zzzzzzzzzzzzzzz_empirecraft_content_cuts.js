@@ -183,8 +183,21 @@ const NON_TACZ_FIREARMS = [
   'empirecraft_tfc:gun_stock'
 ];
 
+const TFC_LARGE_VESSELS = [
+  'tfc:ceramic/large_vessel',
+  'tfc:ceramic/unfired_large_vessel'
+].concat(
+  ['white', 'orange', 'magenta', 'light_blue', 'yellow', 'lime', 'pink', 'gray',
+   'light_gray', 'cyan', 'purple', 'blue', 'brown', 'green', 'red', 'black']
+    .flatMap(c => [`tfc:ceramic/large_vessel/${c}`, `tfc:ceramic/unfired_large_vessel/${c}`])
+);
+
 ServerEvents.recipes(event => {
   NON_TACZ_FIREARMS.forEach(output => event.remove({ output }));
+  TFC_LARGE_VESSELS.forEach(id => {
+    event.remove({ output: id });
+    event.remove({ input: id });
+  });
 });
 
 ServerEvents.tags('item', event => {
@@ -194,6 +207,8 @@ ServerEvents.tags('item', event => {
   event.add('c:hidden_from_recipe_viewers', DUPLICATE_TIN_ITEMS);
   event.add('empirecraft:hidden', NON_TACZ_FIREARMS);
   event.add('c:hidden_from_recipe_viewers', NON_TACZ_FIREARMS);
+  event.add('empirecraft:hidden', TFC_LARGE_VESSELS);
+  event.add('c:hidden_from_recipe_viewers', TFC_LARGE_VESSELS);
 
   // Ensure tin tags resolve exclusively to TFC tin.
   event.remove('c:ingots/tin', ['antiquelegacy:tin_ingot', 'magistuarmory:tin_ingot']);
