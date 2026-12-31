@@ -24,6 +24,9 @@ pub struct Settings {
     pub address: String,
     pub join: bool,
     pub fullscreen: bool,
+    /// Повноекранний режим, уже застосований лаунчером: інакше затирали б F11 / вибір у грі.
+    #[serde(default)]
+    pub applied_fullscreen: Option<bool>,
     pub minimize: bool,
 }
 
@@ -39,6 +42,7 @@ impl Default for Settings {
             address: String::new(),
             join: false,
             fullscreen: false,
+            applied_fullscreen: None,
             minimize: true,
         }
     }

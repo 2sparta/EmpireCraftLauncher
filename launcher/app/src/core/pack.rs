@@ -45,9 +45,18 @@ fn wanted<'a>(dirs: &Dirs, channel: &'a Channel) -> Vec<&'a PackFile> {
     channel.files.iter().filter(|f| f.needs.as_deref().is_none_or(|n| have.contains(n))).collect()
 }
 
+/// Файли особистих налаштувань гравця: ставимо лише один раз, якщо файлу ще немає.
+/// Після першого встановлення ніколи не перезаписуємо й не видаляємо.
+fn seed_only(path: &str) -> bool {
+    path == "options.txt"
+}
+
 fn in_place(dirs: &Dirs, state: &State, file: &PackFile, thorough: bool) -> bool {
     let path = dirs.game().join(&file.path);
     let Ok(meta) = fs::metadata(&path) else { return false };
+    if seed_only(&file.path) {
+        return true;
+    }
     let Some(have) = state.files.get(&file.path) else { return false };
     if have.sha256 != file.remote.sha256 {
         return false;
@@ -110,9 +119,11 @@ pub fn apply(dirs: &Dirs, channel: &Channel, progress: &Progress, thorough: bool
     }
     let gone: Vec<String> = state.files.keys().filter(|p| !names.contains(p.as_str())).cloned().collect();
     for path in gone {
-        let target = game.join(&path);
-        if target.exists() {
-            fs::remove_file(&target).map_err(|e| file_error("прибрати старий файл", &target, &e))?;
+        if !seed_only(&path) {
+            let target = game.join(&path);
+            if target.exists() {
+                fs::remove_file(&target).map_err(|e| file_error("прибрати старий файл", &target, &e))?;
+            }
         }
         state.files.remove(&path);
     }
@@ -245,6 +256,31 @@ mod tests {
         // збірка змінила налаштування: діє нове
         w.apply(vec![w.file("mods/a-2.jar", "a2", false), w.file("config/x.toml", "x2", true)], vec![]);
         assert_eq!(w.text("config/x.toml").unwrap(), "x2");
+    }
+
+    #[test]
+    fn options_txt_is_never_overwritten_or_deleted_after_install() {
+        let w = World::new("options_preserve");
+        // Перше встановлення: options.txt ще немає -> копіюється шаблон збірки.
+        w.apply(vec![w.file("mods/a-1.jar", "a1", false), w.file("options.txt", "version:3955\nlang:uk_ua\n", true)], vec![]);
+        assert_eq!(w.text("options.txt").unwrap(), "version:3955\nlang:uk_ua\n");
+        // Гравець змінив свої налаштування.
+        fs::write(w.0.game().join("options.txt"), "version:3955\nlang:uk_ua\nrenderDistance:8\nfov:0.25\n").unwrap();
+        // Збірка оновила options.txt (новий SHA) і мод -> options.txt гравця лишається недоторканим і навіть не качається!
+        let opt_new = w.file("options.txt", "version:3955\nlang:uk_ua\nkey_x:y\n", true);
+        let _ = fs::remove_file(w.0.cache().join(&opt_new.remote.sha256));
+        let updated = vec![w.file("mods/a-2.jar", "a2", false), opt_new];
+        let ch = channel(updated.clone(), vec![]);
+        assert_eq!(plan(&w.0, &ch, false).len(), 0);
+        assert_eq!(plan(&w.0, &ch, true).len(), 0);
+        apply(&w.0, &ch, &Progress::default(), true).unwrap();
+        assert_eq!(w.text("options.txt").unwrap(), "version:3955\nlang:uk_ua\nrenderDistance:8\nfov:0.25\n");
+        // Навіть якщо options.txt приберуть із маніфесту -> файл гравця не видаляється.
+        w.apply(vec![w.file("mods/a-2.jar", "a2", false)], vec![]);
+        assert_eq!(w.text("options.txt").unwrap(), "version:3955\nlang:uk_ua\nrenderDistance:8\nfov:0.25\n");
+        // Навіть якщо options.txt не було в state.json -> знову не перезаписується.
+        w.apply(updated, vec![]);
+        assert_eq!(w.text("options.txt").unwrap(), "version:3955\nlang:uk_ua\nrenderDistance:8\nfov:0.25\n");
     }
 
     #[test]

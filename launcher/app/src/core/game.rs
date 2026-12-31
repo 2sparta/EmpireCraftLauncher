@@ -50,11 +50,23 @@ fn options(old: &str, new: &[(&str, &str)]) -> String {
 pub fn configure(dirs: &Dirs, settings: &mut Settings, address: &str) -> Res<()> {
     let path = dirs.game().join("options.txt");
     let old = fs::read_to_string(&path).unwrap_or_default();
-    let mut new: Vec<(&str, &str)> = vec![("fullscreen", if settings.fullscreen { "true" } else { "false" })];
+    let mut new: Vec<(&str, &str)> = Vec::new();
+    let has_version = old.lines().any(|l| l.starts_with("version:"));
     if old.is_empty() {
         // без версії гра вважає файл прадавнім і відкидає його весь
-        new.extend([("version", "3955"), ("lang", "uk_ua"), ("onboardAccessibility", "false"), ("darkMojangStudiosBackground", "true"), ("skipMultiplayerWarning", "true"), ("joinedFirstServer", "true"), ("key_key.knockedback.carry", "key.keyboard.right.control")]);
+        new.extend([("version", "3955"), ("lang", "uk_ua"), ("onboardAccessibility", "false"), ("darkMojangStudiosBackground", "true"), ("skipMultiplayerWarning", "true"), ("joinedFirstServer", "true")]);
+    } else if !has_version {
+        // якщо options.txt зберігся без рядка version:, дописуємо його, щоб гра не скинула файл
+        new.push(("version", "3955"));
     }
+    let has_fullscreen = old.lines().any(|l| l.starts_with("fullscreen:"));
+    if old.is_empty()
+        || (!has_fullscreen && settings.applied_fullscreen.is_none())
+        || matches!(settings.applied_fullscreen, Some(prev) if prev != settings.fullscreen)
+    {
+        new.push(("fullscreen", if settings.fullscreen { "true" } else { "false" }));
+    }
+    settings.applied_fullscreen = Some(settings.fullscreen);
     if old.is_empty() || settings.applied != Some(settings.quality) {
         new.extend(graphics(settings.quality));
         let low = settings.quality == Quality::Low;
@@ -67,7 +79,9 @@ pub fn configure(dirs: &Dirs, settings: &mut Settings, address: &str) -> Res<()>
         paths::write(&dirs.game().join("config/empirecraft-launcher-profile.json"), profile.to_string().as_bytes())?;
         settings.applied = Some(settings.quality);
     }
-    paths::write(&path, options(&old, &new).as_bytes())?;
+    if !new.is_empty() {
+        paths::write(&path, options(&old, &new).as_bytes())?;
+    }
     if address_ok(address) {
         paths::write(&dirs.game().join("config/empirecraft-server.txt"), address.as_bytes())?;
     }
@@ -193,5 +207,13 @@ mod tests {
     fn options_change_only_named_lines() {
         let new = options("lang:ru_ru\nmaxFps:30\nkey_key.jump:key.keyboard.x\n", &[("maxFps", "60"), ("ao", "true")]);
         assert_eq!(new, "lang:ru_ru\nmaxFps:60\nkey_key.jump:key.keyboard.x\nao:true\n");
+    }
+
+    #[test]
+    fn options_adds_missing_version_without_touching_player_keys() {
+        let patched = options("lang:uk_ua\nkey_key.sprint:key.keyboard.left.control\n", &[("version", "3955")]);
+        assert!(patched.contains("version:3955\n"));
+        assert!(patched.contains("lang:uk_ua\n"));
+        assert!(patched.contains("key_key.sprint:key.keyboard.left.control\n"));
     }
 }

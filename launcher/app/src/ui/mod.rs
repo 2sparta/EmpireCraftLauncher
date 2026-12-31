@@ -236,6 +236,8 @@ impl App {
                 Msg::Started(settings) => {
                     self.settings.applied = settings.applied;
                     self.saved.applied = settings.applied;
+                    self.settings.applied_fullscreen = settings.applied_fullscreen;
+                    self.saved.applied_fullscreen = settings.applied_fullscreen;
                 }
                 Msg::Closed(result) => {
                     self.phase = Phase::Checking;

@@ -1,6 +1,6 @@
 [package]
 name = "empirecraft-launcher"
-version = "1.0.1"
+version = "1.0.2"
 edition = "2024"
 description = "Лаунчер EmpireCraft: ставить Java, Minecraft, NeoForge і моди та запускає гру"
 license = "MIT"
