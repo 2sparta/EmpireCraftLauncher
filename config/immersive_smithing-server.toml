@@ -184,26 +184,26 @@
 [quality]
 	# Default: 0.75
 	# Range: 0.05 ~ 10.0
-	minimumDurabilityMultiplier = 0.75
+	minimumDurabilityMultiplier = 0.5
 	# Default: 1.25
 	# Range: 0.05 ~ 10.0
-	maximumDurabilityMultiplier = 1.25
+	maximumDurabilityMultiplier = 1.5
 	# Default: 0.5
 	# Range: 0.05 ~ 10.0
-	faultyDurabilityMultiplier = 0.5
+	faultyDurabilityMultiplier = 0.4
 	# Default: 0.85
 	# Range: 0.05 ~ 10.0
-	minimumEfficacyMultiplier = 0.85
+	minimumEfficacyMultiplier = 0.6
 	# Default: 1.15
 	# Range: 0.05 ~ 10.0
-	maximumEfficacyMultiplier = 1.15
+	maximumEfficacyMultiplier = 1.4
 	# Default: 0.7
 	# Range: 0.05 ~ 10.0
-	faultyEfficacyMultiplier = 0.7
+	faultyEfficacyMultiplier = 0.6
 	#Share of the efficacy deviation applied to the attack damage of mining tools.
 	# Default: 0.5
 	# Range: 0.0 ~ 1.0
-	toolAttackEfficacyFactor = 0.5
+	toolAttackEfficacyFactor = 0.85
 	#Scale armor toughness with efficacy when the item already has toughness.
 	scaleArmorToughness = true
 
