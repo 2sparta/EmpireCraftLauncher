@@ -77,6 +77,9 @@ mod tests {
             varint(body.len() as u32, &mut packet);
             packet.extend(body);
             stream.write_all(&packet).unwrap();
+            let _ = stream.flush();
+            let _ = stream.shutdown(std::net::Shutdown::Write);
+            let _ = std::io::copy(&mut stream, &mut std::io::sink());
         });
         assert_eq!(ping(&address), Some(Online { players: 7, max: 100 }));
         assert_eq!(ping("127.0.0.1:1"), None);
