@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " P",
+    "T "
+  ],
+  "key": {
+    "P": {
+      "tag": "empirecraft_armory:workshop_sheets"
+    },
+    "T": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "result": {
+    "id": "immersive_tanning:tanners_knife",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersive_tanning"
+    }
+  ]
+}

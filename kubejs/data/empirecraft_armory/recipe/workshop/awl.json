@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " R",
+    "T "
+  ],
+  "key": {
+    "R": {
+      "tag": "empirecraft_armory:workshop_rods"
+    },
+    "T": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "result": {
+    "id": "immersive_tanning:awl",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersive_tanning"
+    }
+  ]
+}

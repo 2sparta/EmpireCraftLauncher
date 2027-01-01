@@ -1,0 +1,24 @@
+{
+  "replace": false,
+  "values": [
+    "tfc:wool_cloth",
+    "tfc:burlap_cloth",
+    "tfc:silk_cloth",
+    {
+      "id": "weaversparadise:cotton_cloth",
+      "required": false
+    },
+    {
+      "id": "weaversparadise:linen_cloth",
+      "required": false
+    },
+    {
+      "id": "weaversparadise:wool_cloth",
+      "required": false
+    },
+    {
+      "id": "weaversparadise:silk_cloth",
+      "required": false
+    }
+  ]
+}

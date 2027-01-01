@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "I I",
+    " I ",
+    "T T"
+  ],
+  "key": {
+    "I": {
+      "tag": "empirecraft_armory:workshop_ingots"
+    },
+    "T": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "result": {
+    "id": "immersive_smithing:iron_smithing_tongs",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersive_smithing"
+    }
+  ]
+}

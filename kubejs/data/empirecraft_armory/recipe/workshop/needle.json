@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " R ",
+    "R  "
+  ],
+  "key": {
+    "R": {
+      "tag": "empirecraft_armory:workshop_rods"
+    }
+  },
+  "result": {
+    "id": "weaversparadise:needle",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "weaversparadise"
+    }
+  ]
+}

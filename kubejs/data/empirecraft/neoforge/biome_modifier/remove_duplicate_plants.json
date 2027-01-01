@@ -1,0 +1,15 @@
+{
+  "type": "neoforge:remove_features",
+  "biomes": {
+    "type": "neoforge:any"
+  },
+  "features": [
+    "weaversparadise:wild_cotton_feature",
+    "aeronauticswinds:wild_cotton_patch",
+    "rusticdelight:wild_coffee_placed",
+    "gardentrails:ivy_placed",
+    "floraexpansion:prickly_pear_cactus_placed",
+    "floraexpansion:salt_deposit_placed",
+    "vinery:tree_apple"
+  ]
+}

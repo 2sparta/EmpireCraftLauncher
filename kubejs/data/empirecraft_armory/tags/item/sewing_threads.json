@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#c:strings",
+    {
+      "id": "weaversparadise:linen_thread",
+      "required": false
+    }
+  ]
+}

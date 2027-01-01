@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LS",
+    "SL"
+  ],
+  "key": {
+    "L": {
+      "tag": "empirecraft_armory:flexible_leather"
+    },
+    "S": {
+      "tag": "empirecraft_armory:sewing_threads"
+    }
+  },
+  "result": {
+    "id": "empirecraft_armory:leather_panel",
+    "count": 2
+  }
+}

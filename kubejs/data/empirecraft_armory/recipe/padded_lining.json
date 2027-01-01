@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CSC",
+    " W ",
+    "CSC"
+  ],
+  "key": {
+    "C": {
+      "tag": "empirecraft_armory:lining_cloth"
+    },
+    "S": {
+      "tag": "empirecraft_armory:sewing_threads"
+    },
+    "W": {
+      "tag": "empirecraft_armory:padding"
+    }
+  },
+  "result": {
+    "id": "empirecraft_armory:padded_lining",
+    "count": 2
+  }
+}

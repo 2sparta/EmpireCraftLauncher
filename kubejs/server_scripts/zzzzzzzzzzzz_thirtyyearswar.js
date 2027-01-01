@@ -1136,7 +1136,7 @@ const EC_TYW_RECIPES = {
     "type": "minecraft:crafting_shapeless",
     "ingredients": [
       {
-        "item": "tfc:spindle"
+        "item": "dragnlivestock:spindle"
       },
       {
         "tag": "minecraft:wool"

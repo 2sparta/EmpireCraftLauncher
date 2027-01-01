@@ -1,0 +1,9 @@
+{
+  "type": "neoforge:remove_spawns",
+  "biomes": {"type": "neoforge:any"},
+  "entity_types": [
+    "tfc:goat",
+    "tfc:caribou",
+    "naturalist:bass"
+  ]
+}

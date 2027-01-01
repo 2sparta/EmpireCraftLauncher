@@ -1,0 +1,23 @@
+{
+  "type": "immersive_tanning:leatherworking",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersive_tanning"
+    }
+  ],
+  "leather": 2,
+  "auxiliary": [
+    {
+      "ingredient": {
+        "tag": "empirecraft_armory:sewing_threads"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "empirecraft_armory:leather_panel",
+    "count": 2
+  },
+  "seam": "immersive_tanning:strap"
+}

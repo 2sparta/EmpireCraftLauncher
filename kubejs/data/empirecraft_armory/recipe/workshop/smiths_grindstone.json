@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RQR",
+    "U U",
+    "CUC"
+  ],
+  "key": {
+    "R": {
+      "tag": "empirecraft_armory:workshop_rods"
+    },
+    "Q": {
+      "item": "tfc:quern"
+    },
+    "U": {
+      "tag": "tfc:lumber"
+    },
+    "C": {
+      "tag": "c:cobblestones"
+    }
+  },
+  "result": {
+    "id": "immersive_smithing:smiths_grindstone",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersive_smithing"
+    }
+  ]
+}

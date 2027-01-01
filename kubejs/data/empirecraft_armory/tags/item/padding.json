@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "tfc:wool",
+    {
+      "id": "weaversparadise:raw_cotton",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " II",
+    " TI",
+    "T  "
+  ],
+  "key": {
+    "I": {
+      "tag": "empirecraft_armory:workshop_ingots"
+    },
+    "T": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "result": {
+    "id": "axiomata:construction_hammer",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "axiomata"
+    }
+  ]
+}

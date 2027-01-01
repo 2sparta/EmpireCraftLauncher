@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:leather",
+    {
+      "id": "immersive_tanning:supple_leather",
+      "required": false
+    },
+    {
+      "id": "immersive_tanning:harness_leather",
+      "required": false
+    },
+    {
+      "id": "immersive_tanning:binding_leather",
+      "required": false
+    }
+  ]
+}

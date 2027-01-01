@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "U U",
+    "R R",
+    "UUU"
+  ],
+  "key": {
+    "U": {
+      "tag": "tfc:lumber"
+    },
+    "R": {
+      "tag": "empirecraft_armory:workshop_rods"
+    }
+  },
+  "result": {
+    "id": "immersive_tanning:tanners_vat",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersive_tanning"
+    }
+  ]
+}

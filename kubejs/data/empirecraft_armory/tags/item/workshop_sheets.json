@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "tfc:metal/sheet/wrought_iron",
+    "tfc:metal/sheet/bronze",
+    "tfc:metal/sheet/steel"
+  ]
+}

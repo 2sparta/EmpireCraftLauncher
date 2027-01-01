@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "U U",
+    "UVU",
+    "UUU"
+  ],
+  "key": {
+    "U": {
+      "tag": "tfc:lumber"
+    },
+    "V": {
+      "item": "empirecraft_armory:rivets"
+    }
+  },
+  "result": {
+    "id": "immersive_smithing:smiths_trough",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersive_smithing"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TST",
+    "T T",
+    "T T"
+  ],
+  "key": {
+    "T": {
+      "tag": "c:rods/wooden"
+    },
+    "S": {
+      "tag": "empirecraft_armory:sewing_threads"
+    }
+  },
+  "result": {
+    "id": "immersive_tanning:tanners_rack",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersive_tanning"
+    }
+  ]
+}

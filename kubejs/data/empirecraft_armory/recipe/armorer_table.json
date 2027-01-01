@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LPL",
+    "BVB",
+    "B B"
+  ],
+  "key": {
+    "L": {
+      "tag": "empirecraft_armory:flexible_leather"
+    },
+    "P": {
+      "tag": "empirecraft_armory:workshop_sheets"
+    },
+    "B": {
+      "tag": "minecraft:planks"
+    },
+    "V": {
+      "item": "empirecraft_armory:rivets"
+    }
+  },
+  "result": {
+    "id": "empirecraft_armory:armorer_table",
+    "count": 1
+  }
+}

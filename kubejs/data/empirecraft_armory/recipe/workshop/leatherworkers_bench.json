@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LPL",
+    "BSB",
+    "B B"
+  ],
+  "key": {
+    "L": {
+      "tag": "empirecraft_armory:flexible_leather"
+    },
+    "P": {
+      "tag": "empirecraft_armory:workshop_sheets"
+    },
+    "B": {
+      "tag": "minecraft:planks"
+    },
+    "S": {
+      "tag": "empirecraft_armory:sewing_threads"
+    }
+  },
+  "result": {
+    "id": "immersive_tanning:leatherworkers_bench",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersive_tanning"
+    }
+  ]
+}

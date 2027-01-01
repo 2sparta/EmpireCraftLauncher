@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "NS"
+  ],
+  "key": {
+    "N": {
+      "item": "weaversparadise:needle"
+    },
+    "S": {
+      "tag": "empirecraft_armory:sewing_threads"
+    }
+  },
+  "result": {
+    "id": "weaversparadise:needle_with_thread",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "weaversparadise"
+    }
+  ]
+}
