@@ -1,0 +1,13 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "dragnlivestock:o_chicken",
+   "required": false
+  },
+  {
+   "id": "dragnlivestock:o_rabbit",
+   "required": false
+  }
+ ]
+}

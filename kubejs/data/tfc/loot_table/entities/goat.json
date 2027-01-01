@@ -1,0 +1,166 @@
+{
+ "type": "minecraft:entity",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:bone",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 4
+       }
+      },
+      {
+       "function": "minecraft:enchanted_count_increase",
+       "count": {
+        "min": 0,
+        "max": 2
+       },
+       "enchantment": "minecraft:looting"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "dragnlivestock:chevon",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 4,
+        "max": 9
+       }
+      },
+      {
+       "function": "minecraft:furnace_smelt",
+       "conditions": [
+        {
+         "condition": "minecraft:entity_properties",
+         "entity": "this",
+         "predicate": {
+          "flags": {
+           "is_on_fire": true
+          }
+         }
+        }
+       ]
+      },
+      {
+       "function": "minecraft:enchanted_count_increase",
+       "count": {
+        "min": 0,
+        "max": 2
+       },
+       "enchantment": "minecraft:looting"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:goat_horn",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_custom_data",
+       "tag": "{instrument:\"ponder_goat_horn\"}"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:goat_horn",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_custom_data",
+       "tag": "{instrument:\"dream_goat_horn\"}"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:goat_horn",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_custom_data",
+       "tag": "{instrument:\"admire_goat_horn\"}"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:goat_horn",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_custom_data",
+       "tag": "{instrument:\"seek_goat_horn\"}"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:goat_horn",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_custom_data",
+       "tag": "{instrument:\"sing_goat_horn\"}"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:goat_horn",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_custom_data",
+       "tag": "{instrument:\"call_goat_horn\"}"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:goat_horn",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_custom_data",
+       "tag": "{instrument:\"yearn_goat_horn\"}"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:goat_horn",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_custom_data",
+       "tag": "{instrument:\"feel_goat_horn\"}"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "dragnlivestock:o_horse",
+   "required": false
+  },
+  {
+   "id": "dragnlivestock:o_donkey",
+   "required": false
+  },
+  {
+   "id": "dragnlivestock:o_mule",
+   "required": false
+  },
+  {
+   "id": "dragnlivestock:o_camel",
+   "required": false
+  }
+ ]
+}

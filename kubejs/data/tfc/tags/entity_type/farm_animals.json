@@ -1,0 +1,53 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "dragnlivestock:o_cow",
+   "required": false
+  },
+  {
+   "id": "dragnlivestock:o_mooshroom",
+   "required": false
+  },
+  {
+   "id": "dragnlivestock:o_pig",
+   "required": false
+  },
+  {
+   "id": "dragnlivestock:o_sheep",
+   "required": false
+  },
+  {
+   "id": "dragnlivestock:o_chicken",
+   "required": false
+  },
+  {
+   "id": "dragnlivestock:o_horse",
+   "required": false
+  },
+  {
+   "id": "dragnlivestock:o_donkey",
+   "required": false
+  },
+  {
+   "id": "dragnlivestock:o_mule",
+   "required": false
+  },
+  {
+   "id": "dragnlivestock:o_llama",
+   "required": false
+  },
+  {
+   "id": "dragnlivestock:o_camel",
+   "required": false
+  },
+  {
+   "id": "dragnlivestock:o_goat",
+   "required": false
+  },
+  {
+   "id": "dragnlivestock:farm_goat",
+   "required": false
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "dragnlivestock:o_cow",
+   "required": false
+  },
+  {
+   "id": "dragnlivestock:o_mooshroom",
+   "required": false
+  },
+  {
+   "id": "dragnlivestock:o_sheep",
+   "required": false
+  },
+  {
+   "id": "dragnlivestock:o_goat",
+   "required": false
+  },
+  {
+   "id": "dragnlivestock:farm_goat",
+   "required": false
+  },
+  {
+   "id": "dragnlivestock:o_llama",
+   "required": false
+  }
+ ]
+}

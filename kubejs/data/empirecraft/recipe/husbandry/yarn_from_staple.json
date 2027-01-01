@@ -1,0 +1,28 @@
+{
+ "type": "tfc:advanced_shapeless_crafting",
+ "ingredients": [
+  {
+   "item": "dragnlivestock:spindle"
+  },
+  {
+   "tag": "dragnlivestock:wool_staples"
+  },
+  {
+   "tag": "dragnlivestock:wool_staples"
+  }
+ ],
+ "primary_ingredient": {
+  "item": "dragnlivestock:spindle"
+ },
+ "remainder": {
+  "modifiers": [
+   {
+    "type": "tfc:damage_crafting_remainder"
+   }
+  ]
+ },
+ "result": {
+  "count": 8,
+  "id": "tfc:wool_yarn"
+ }
+}
