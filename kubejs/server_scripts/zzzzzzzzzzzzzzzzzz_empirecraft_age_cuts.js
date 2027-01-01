@@ -5,8 +5,8 @@
 // may produce the listed items, and the items are hidden from creative and recipe viewers.
 // Existing items in a saved world stay; nothing new can be obtained.
 //
-// The industrial pieces of Create itself and of Create Big Cannons are cut inside their own
-// MIT jars (see the pack notes), so they are not repeated here.
+// The first cut of Create itself (steam engine, empty burner) and of Create Big Cannons was made inside
+// their own MIT jars (see docs/create-age-cuts.md). Everything else of Create is cut here, so the jar stays as it is.
 
 // Sails, masts, anchors and weather are the medieval half of Atmospherics and stay.
 // Greenhouses with powered grow lights, the radiator loop and the electronic instruments go.
@@ -76,10 +76,101 @@ const AERONAUTICS_CUT = [
   'simulated:redstone_magnet'
 ];
 
-const AGE_CUT_OUTPUTS = ATMOSPHERICS_CUT.concat(AERONAUTICS_CUT);
+// Airships: envelopes, levitite and the gyroscope only served the burners and propellers above. Ropes, winches, springs,
+// the ship's wheel, the assembler and the Archimedes screw stay.
+const AIRSHIP_CUT = [
+  'aeronautics:end_stone_powder',
+  'aeronautics:levitite',
+  'aeronautics:pearlescent_levitite',
+  'aeronautics:levitite_blend_bucket',
+  'simulated:gyroscopic_mechanism',
+  'simulated:incomplete_gyroscopic_mechanism',
+  'simulated:throttle_lever',
+  'simulated:docking_connector',
+  'simulated:plunger_launcher'
+];
+
+const DYES = ['white', 'orange', 'magenta', 'light_blue', 'yellow', 'lime', 'pink', 'gray',
+  'light_gray', 'cyan', 'purple', 'blue', 'brown', 'green', 'red', 'black'];
+DYES.forEach(dye => AIRSHIP_CUT.push(`aeronautics:${dye}_envelope`, `aeronautics:${dye}_envelope_encased_shaft`));
+
+// Create before steam. What stays: water wheels and windmills, the hand crank, shafts, cogs, belts, chain drives and
+// clutches, the millstone, press, mixer, saw, drill, plough and harvester, pistons, gantries, bearings, pulleys and
+// chassis, plain chutes, funnels and depots, pipes, pumps, tanks and spouts, bells, clocks, seats,
+// sails, masonry, and schematics drawn by quill.
+const CREATE_CUT = [
+  // blaze burners and steam
+  'empty_blaze_burner', 'blaze_burner', 'blaze_cake', 'blaze_cake_base', 'creative_blaze_cake',
+  'steam_engine', 'steam_whistle', 'flywheel', 'furnace_minecart_contraption',
+  // electron tubes, wireless and logic
+  'electron_tube', 'rose_quartz', 'polished_rose_quartz', 'rose_quartz_lamp', 'rose_quartz_block', 'rose_quartz_tiles',
+  'small_rose_quartz_tiles', 'nixie_tube', 'display_link', 'display_board', 'redstone_link', 'linked_controller',
+  'transmitter', 'pulse_repeater', 'pulse_extender', 'pulse_timer', 'powered_latch', 'powered_toggle_latch',
+  'redstone_contact', 'elevator_pulley', 'contraption_controls', 'content_observer', 'stockpile_switch',
+  'sequenced_gearshift', 'rotation_speed_controller', 'adjustable_chain_gearshift', 'controller_rail',
+  // machines that work like hands, precision mechanics, automatic storage
+  'brass_hand', 'deployer', 'mechanical_arm', 'mechanical_crafter', 'crafter_slot_cover', 'mechanical_roller',
+  'precision_mechanism', 'incomplete_precision_mechanism', 'brass_funnel', 'brass_tunnel', 'smart_chute', 'smart_fluid_pipe',
+  'attribute_filter', 'item_vault', 'item_hatch', 'portable_storage_interface', 'portable_fluid_interface',
+  'encased_fan', 'propeller', 'nozzle', 'chain_conveyor',
+  // the parcel network and cardboard
+  'packager', 'repackager', 'package_frogport', 'package_filter', 'stock_link', 'stock_ticker', 'redstone_requester',
+  'factory_gauge', 'shopping_list', 'cardboard', 'cardboard_block', 'bound_cardboard_block', 'pulp', 'cardboard_helmet',
+  'cardboard_chestplate', 'cardboard_leggings', 'cardboard_boots', 'cardboard_sword',
+  'cardboard_package_12x12', 'cardboard_package_12x10', 'cardboard_package_10x12', 'cardboard_package_10x8',
+  'rare_creeper_package', 'rare_darcy_package', 'rare_evan_package', 'rare_jinx_package', 'rare_kryppers_package',
+  'rare_simi_package', 'rare_starlotte_package', 'rare_thunder_package', 'rare_up_package', 'rare_vector_package',
+  // railways and rolled iron
+  'track', 'incomplete_track', 'track_station', 'track_signal', 'track_observer', 'controls', 'schedule', 'train_door',
+  'train_trapdoor', 'railway_casing', 'sturdy_sheet', 'unprocessed_obsidian_sheet', 'powdered_obsidian',
+  'industrial_iron_block', 'industrial_iron_window', 'industrial_iron_window_pane', 'weathered_iron_block',
+  'weathered_iron_window', 'weathered_iron_window_pane', 'metal_girder',
+  // engineer's kit and diving suits, the printing cannon (quill, paper and table stay: the drafting posters are drawn from them)
+  'goggles', 'copper_backtank', 'copper_backtank_placeable', 'netherite_backtank', 'netherite_backtank_placeable',
+  'copper_diving_helmet', 'copper_diving_boots', 'netherite_diving_helmet', 'netherite_diving_boots', 'extendo_grip',
+  'potato_cannon', 'handheld_worldshaper', 'wand_of_symmetry', 'schematicannon',
+  // sorcery
+  'refined_radiance', 'refined_radiance_casing', 'shadow_steel', 'shadow_steel_casing', 'chromatic_compound',
+  'haunted_bell', 'mysterious_cuckoo_clock', 'creative_motor'
+].concat(DYES.map(dye => `${dye}_postbox`)).map(id => `create:${id}`);
+
+// Shows the armour of a block in modern figures and is built around a precision mechanism.
+const CANNON_CUT = ['createbigcannons:block_armor_inspection_tool'];
+
+const AGE_CUT_OUTPUTS = ATMOSPHERICS_CUT.concat(AERONAUTICS_CUT, AIRSHIP_CUT, CREATE_CUT, CANNON_CUT);
 
 ServerEvents.recipes(event => {
+  // Parts that stay but were made of cut ones.
+  const iron = 'tfc:metal/ingot/wrought_iron';
+  ['rope_connector', 'rope_winch', 'swivel_bearing'].forEach(id =>
+    event.replaceInput({ output: `simulated:${id}` }, 'create:industrial_iron_block', iron));
+  event.replaceInput({ output: 'aeronauticswinds:hawse_pipe' }, 'create:industrial_iron_block', iron);
+  event.replaceInput({ output: 'aeronauticswinds:captains_hat' }, 'create:goggles', '#c:leathers');
+  event.replaceInput({ output: 'simulated:navigation_table' }, 'create:precision_mechanism', 'minecraft:compass');
+  event.replaceInput({ output: 'create:clockwork_bearing' }, 'create:electron_tube', 'minecraft:clock');
+
   AGE_CUT_OUTPUTS.forEach(output => event.remove({ output }));
+
+  // Work of the cut machines: the deployer, the crafter and the fan; nothing heats a basin any more either.
+  ['create:deploying', 'create:mechanical_crafting', 'create:sequenced_assembly', 'create:splashing', 'create:haunting',
+    'createbigcannons:melting'].forEach(type => event.remove({ type }));
+  event.forEachRecipe({}, recipe => {
+    const heat = recipe.json.get('heat_requirement');
+    if (heat && heat.asString != 'none') event.remove({ id: recipe.getId() });
+  });
+  // Cardboard books, frames and tags, and the coal minecart.
+  ['name_tag', 'item_frame', 'book'].forEach(id => event.remove({ id: `create:crafting/appliances/${id}` }));
+  event.remove({ output: 'minecraft:furnace_minecart' });
+  event.remove({ id: 'aeronautics:crushing/end_stone_powder' });
+
+  // What only the crafter and the deployer could put together is made at the crafting table.
+  event.shaped('create:crushing_wheel', ['AAA', 'PSP', 'AAA'],
+    { A: 'create:andesite_alloy', P: '#minecraft:planks', S: '#c:stones' }).id('empirecraft:age/crushing_wheel');
+  event.shaped('aeronauticswinds:medium_anchor', [' C ', 'LIL', 'PIP'],
+    { C: 'minecraft:chain', L: '#minecraft:logs', I: iron, P: 'tfc:metal/sheet/wrought_iron' }).id('empirecraft:age/medium_anchor');
+  event.shaped('aeronauticswinds:large_anchor', ['PIP', 'PAP', 'PIP'],
+    { A: 'aeronauticswinds:medium_anchor', I: iron, P: 'tfc:metal/sheet/wrought_iron' }).id('empirecraft:age/large_anchor');
+
   // Parts that only feed the cut machines, so their assembly recipes go too.
   event.remove({ id: /^aeronauticswinds:(greenhouse|grow_light|radiator|climate_sensor|steam_flap)/ });
   event.remove({ id: /^aeronautics:(propeller|steam_vent|potato_cannon)/ });
@@ -90,4 +181,10 @@ ServerEvents.recipes(event => {
 ServerEvents.tags('item', event => {
   event.add('empirecraft:hidden', AGE_CUT_OUTPUTS);
   event.add('c:hidden_from_recipe_viewers', AGE_CUT_OUTPUTS);
+});
+
+// Pages of the recipe book with nothing left to show but the cut machines themselves.
+RecipeViewerEvents.removeCategories(event => {
+  event.remove(['fan_washing', 'fan_smoking', 'fan_blasting', 'fan_haunting', 'deploying', 'mechanical_crafting',
+    'automatic_shaped', 'sequenced_assembly', 'mystery_conversion'].map(id => `create:${id}`));
 });

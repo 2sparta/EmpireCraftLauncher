@@ -1,0 +1,23 @@
+{
+  "name": "Drinking Water",
+  "icon": "empirecraft_water:flask",
+  "category": "tfc:empirecraft/travel",
+  "sortnum": 54,
+  "extra_recipe_mappings": {
+    "empirecraft_water:flask": 2
+  },
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Look at fresh water with an empty hand and right-click: one sip restores 40 of 100 thirst. Still and flowing water both do, from the bank or from the water. Sea water is salty and only makes thirst worse."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "For the road take a leather flask: 10 sips. Right-click fresh water to fill it, right-click elsewhere to sip, Shift + right-click to pour it out. It does not break; besides water it holds milk, alcohol and kettle drinks. A TFC jug holds one sip, glass bottles 4 to 5."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Flask: string, stick, string in the top row, below them three pieces of binding leather, two at the sides of the middle row and one in the middle of the bottom row. An ordinary glass bottle of water quenches thirst too. Boiling water in a furnace changes nothing for thirst."
+    }
+  ]
+}
