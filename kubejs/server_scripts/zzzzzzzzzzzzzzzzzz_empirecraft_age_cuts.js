@@ -90,9 +90,13 @@ const AIRSHIP_CUT = [
   'simulated:plunger_launcher'
 ];
 
+// Grab handles are banned outright: pack-fixes also refuses to place them and to hold on to those already standing.
+const HANDLE_CUT = ['simulated:iron_handle', 'simulated:copper_handle'];
+
 const DYES = ['white', 'orange', 'magenta', 'light_blue', 'yellow', 'lime', 'pink', 'gray',
   'light_gray', 'cyan', 'purple', 'blue', 'brown', 'green', 'red', 'black'];
 DYES.forEach(dye => AIRSHIP_CUT.push(`aeronautics:${dye}_envelope`, `aeronautics:${dye}_envelope_encased_shaft`));
+DYES.forEach(dye => HANDLE_CUT.push(`simulated:${dye}_handle`));
 
 // Create before steam. What stays: water wheels and windmills, the hand crank, shafts, cogs, belts, chain drives and
 // clutches, the millstone, press, mixer, saw, drill, plough and harvester, pistons, gantries, bearings, pulleys and
@@ -125,8 +129,8 @@ const CREATE_CUT = [
   'train_trapdoor', 'railway_casing', 'sturdy_sheet', 'unprocessed_obsidian_sheet', 'powdered_obsidian',
   'industrial_iron_block', 'industrial_iron_window', 'industrial_iron_window_pane', 'weathered_iron_block',
   'weathered_iron_window', 'weathered_iron_window_pane', 'metal_girder',
-  // engineer's kit and diving suits, the printing cannon (quill, paper and table stay: the drafting posters are drawn from them)
-  'goggles', 'copper_backtank', 'copper_backtank_placeable', 'netherite_backtank', 'netherite_backtank_placeable',
+  // engineer's kit except the goggles, diving suits, the printing cannon (quill, paper and table stay: the drafting posters are drawn from them)
+  'copper_backtank', 'copper_backtank_placeable', 'netherite_backtank', 'netherite_backtank_placeable',
   'copper_diving_helmet', 'copper_diving_boots', 'netherite_diving_helmet', 'netherite_diving_boots', 'extendo_grip',
   'potato_cannon', 'handheld_worldshaper', 'wand_of_symmetry', 'schematicannon',
   // sorcery
@@ -137,7 +141,7 @@ const CREATE_CUT = [
 // Shows the armour of a block in modern figures and is built around a precision mechanism.
 const CANNON_CUT = ['createbigcannons:block_armor_inspection_tool'];
 
-const AGE_CUT_OUTPUTS = ATMOSPHERICS_CUT.concat(AERONAUTICS_CUT, AIRSHIP_CUT, CREATE_CUT, CANNON_CUT);
+const AGE_CUT_OUTPUTS = ATMOSPHERICS_CUT.concat(AERONAUTICS_CUT, AIRSHIP_CUT, HANDLE_CUT, CREATE_CUT, CANNON_CUT);
 
 ServerEvents.recipes(event => {
   // Parts that stay but were made of cut ones.
@@ -162,6 +166,7 @@ ServerEvents.recipes(event => {
   ['name_tag', 'item_frame', 'book'].forEach(id => event.remove({ id: `create:crafting/appliances/${id}` }));
   event.remove({ output: 'minecraft:furnace_minecart' });
   event.remove({ id: 'aeronautics:crushing/end_stone_powder' });
+  event.remove({ id: 'simulated:handle_undye' });
 
   // What only the crafter and the deployer could put together is made at the crafting table.
   event.shaped('create:crushing_wheel', ['AAA', 'PSP', 'AAA'],

@@ -56,6 +56,13 @@ ServerEvents.recipes(event => {
   WEAVERS_CUT_OUTPUTS.forEach(output => event.remove({ output }));
 });
 
+// Saddles and the smith's mittens are cut and sewn on the leatherworker's bench (neoforge/immersivecrafts),
+// where the hide and the work decide what comes out; knapping them from leather would pass both by.
+ServerEvents.recipes(event => {
+  event.remove({ id: 'tfc:knapping/saddle' });
+  event.remove({ id: 'tfchotornot:leather_knapping/mittens' });
+});
+
 // Preserves that Fruits Delight already makes. The TFC and Flora Expansion versions of the
 // same fruit are hidden in the empirecraft:hidden and c:hidden_from_recipe_viewers tags; their
 // production goes, and the fruit itself is routed into the Fruits Delight recipe instead.
